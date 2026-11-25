@@ -10,38 +10,59 @@ npm install
 npm run dev
 ```
 
-Configurar no `.env.local` as variáveis públicas:
+Configurar no `.env.local`:
 
 ```text
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+ADMIN_EMAIL=
+ADMIN_SESSION_SECRET=
 ```
 
-Não colocar chaves `service_role` em variáveis `NEXT_PUBLIC_*`, no browser ou no
-controlo de versões. O acesso público da aplicação deve continuar limitado às
-políticas de leitura da base de dados.
+`SUPABASE_SERVICE_ROLE_KEY` e `ADMIN_SESSION_SECRET` são segredos de servidor:
+nunca os prefixar com `NEXT_PUBLIC_`, enviar ao browser ou guardar no controlo
+de versões. Gera o segredo de sessão com `openssl rand -base64 32`. Configura as
+mesmas variáveis privadas no ambiente de produção da Vercel.
 
 ## Estrutura actual
 
 - A página inicial apresenta e pesquisa anúncios, com localização, fotos,
   compartimentos e contacto directo pelo WhatsApp.
-- A página de cada casa apresenta as fotografias e os comentários já publicados.
+- O formulário publica uma casa e envia as fotografias directamente para o
+  Supabase Storage com URLs assinados, sem transportar os ficheiros pela Vercel.
+- A página de cada casa apresenta as fotografias, aceita comentários com telefone
+  angolano e apresenta os comentários já publicados.
+- `/admin/login` autentica a conta admin e `/admin` permite apagar anúncios e
+  respectivos ficheiros do Storage.
 - Os dados públicos são lidos através do cliente Supabase do servidor, usando as
   tabelas e relações `spaces`, `bairros`, `municipios`, `provincias`,
   `compartimentos`, `tipos_compartimento` e `comments`.
 
-## Próximos passos de backend
+## Preparar Supabase e a conta admin
 
-As políticas RLS fornecidas permitem leitura pública e reservam escrita ao
-backend. Publicação de anúncios, novos comentários, autenticação e moderação
-admin precisam de endpoints autenticados e de uma chave de serviço guardada
-apenas no ambiente de servidor. Validar também o número de telefone angolano
-antes de aceitar uma publicação ou comentário.
+1. Executa `supabase/seeds/locations-and-room-types.sql` no SQL Editor do
+   Supabase para carregar as províncias e tipos de compartimento iniciais.
+2. Executa `supabase/migrations/20261125183300_limit_space_photo_uploads.sql`
+   no SQL Editor. Isto limita o bucket `spaces` a JPEG, PNG ou WebP de até 8 MB.
+3. Cria ou actualiza a conta admin localmente com `npm run admin:create`. O
+   comando pede email e palavra-passe sem os mostrar no terminal e guarda apenas
+   um hash bcrypt na tabela `utilizadores`.
+4. Define `ADMIN_EMAIL` para o mesmo email provisionado e `ADMIN_SESSION_SECRET`
+   com pelo menos 32 bytes, tanto localmente como no ambiente Vercel.
+5. Inicia sessão em `/admin/login` e adiciona municípios e bairros no painel.
+   São necessários para activar o formulário público de anúncios.
 
-As fotografias não devem passar pelo corpo de uma função Vercel. O backend deve
-autorizar cada upload e devolver um URL assinado do bucket `spaces`; o browser
-envia o ficheiro directamente para o Supabase Storage. Só depois de o upload
-ser confirmado o backend regista o caminho da imagem em `compartimentos`.
+As rotas de escrita usam `SUPABASE_SERVICE_ROLE_KEY` apenas no servidor. A
+interface pública não recebe essa chave; as fotografias são enviadas directamente
+para o Storage através de URLs temporários assinados. O limite do bucket é
+necessário para que o tamanho máximo também seja imposto pelo Supabase.
+
+O acesso admin usa um cookie HTTP-only, SameSite strict e assinado com
+`ADMIN_SESSION_SECRET`, com validade de 12 horas. A tabela `utilizadores` não
+tem coluna de função no schema fornecido; por isso, apenas a conta cujo email
+corresponde a `ADMIN_EMAIL` pode iniciar sessão como admin.
 
 ## Verificações
 

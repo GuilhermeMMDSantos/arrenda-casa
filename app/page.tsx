@@ -244,7 +244,8 @@ export default function Home({ searchParams }: PageProps) {
           </Link>
           <nav className="header-nav" aria-label="Navegação principal">
             <a href="#anuncios">Encontrar casa</a>
-            <a className="nav-publish" href="#como-funciona">Como funciona <span aria-hidden="true">↗</span></a>
+            <a href="#como-funciona">Como funciona</a>
+            <Link className="nav-publish" href="/anunciar">Anunciar casa <span aria-hidden="true">↗</span></Link>
           </nav>
         </div>
       </header>
@@ -332,6 +333,7 @@ export default function Home({ searchParams }: PageProps) {
             <span>kasa<span className="brand-dot">.</span></span>
           </Link>
           <p>Um lugar para cada história. Feito para Angola.</p>
+          <Link className="footer-admin-link" href="/admin/login">Admin</Link>
           <span className="footer-copy">© Kasa</span>
         </div>
       </footer>

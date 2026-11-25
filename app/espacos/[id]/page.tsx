@@ -1,12 +1,55 @@
 import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { isUuid } from '@/lib/phone'
+import CommentForm from './comment-form'
 
-export const metadata = {
-  title: 'Detalhes da casa para arrendar',
-  description: 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa.',
+const defaultDescription = 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa.'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}): Promise<Metadata> {
+  const { id } = await params
+  if (!isUuid(id)) {
+    return { title: 'Anúncio não encontrado', robots: { index: false, follow: false } }
+  }
+
+  const supabase = await createClient()
+  const { data: space, error } = await supabase
+    .from('spaces')
+    .select('bairros ( nome, municipios ( nome, provincias ( nome ) ) )')
+    .eq('id', id)
+    .maybeSingle()
+    .returns<Pick<SpaceDetailsRecord, 'bairros'> | null>()
+
+  if (error) {
+    console.error('Não foi possível gerar metadados para o anúncio:', error)
+    return { title: 'Casa para arrendar', description: defaultDescription }
+  }
+  if (!space) {
+    return { title: 'Anúncio não encontrado', robots: { index: false, follow: false } }
+  }
+
+  const location = [
+    space.bairros?.nome,
+    space.bairros?.municipios?.nome,
+    space.bairros?.municipios?.provincias?.nome,
+  ].filter(Boolean).join(', ')
+  const title = location ? `Casa para arrendar em ${location}` : 'Casa para arrendar em Angola'
+  const description = location
+    ? `Veja fotografias e compartimentos desta casa para arrendar em ${location}. Contacte directamente quem publicou o anúncio.`
+    : defaultDescription
+
+  return {
+    title,
+    description,
+    openGraph: { type: 'article', locale: 'pt_AO', title, description },
+  }
 }
 
 type SpaceDetailsRecord = {
@@ -192,6 +235,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
           ) : (
             <p className="no-comments">Ainda não há comentários neste anúncio.</p>
           )}
+          <CommentForm spaceId={space.id} />
         </section>
       </main>
       <footer className="site-footer">
