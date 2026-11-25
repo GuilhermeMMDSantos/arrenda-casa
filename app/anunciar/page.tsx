@@ -13,14 +13,14 @@ export default function AnnouncePage() {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="Kasa, página inicial">
+          <Link className="brand" href="/" aria-label="Kasa de renda, página inicial">
             <span className="brand-mark">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="m6 22 18-15 18 15v20H27V29h-6v13H6V22Z" />
                 <path d="M3 23 24 5l21 18M31 16v-5h7v11" />
               </svg>
             </span>
-            <span>kasa<span className="brand-dot">.</span></span>
+            <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <Link className="back-link" href="/">← Voltar aos anúncios</Link>
         </div>
@@ -42,10 +42,10 @@ export default function AnnouncePage() {
                 <path d="M3 23 24 5l21 18M31 16v-5h7v11" />
               </svg>
             </span>
-            <span>kasa<span className="brand-dot">.</span></span>
+            <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <p>Um lugar para cada história. Feito para Angola.</p>
-          <span className="footer-copy">© Kasa</span>
+          <span className="footer-copy">© Kasa de renda</span>
         </div>
       </footer>
     </>

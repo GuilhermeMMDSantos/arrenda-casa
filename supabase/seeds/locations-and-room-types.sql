@@ -35,5 +35,6 @@ values
   ('Garagem'),
   ('Quintal'),
   ('Lavandaria'),
-  ('Despensa')
+  ('Despensa'),
+  ('Rua')
 on conflict (nome) do nothing;

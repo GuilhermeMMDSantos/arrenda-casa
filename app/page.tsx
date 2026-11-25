@@ -244,9 +244,9 @@ export default function Home({ searchParams }: PageProps) {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="Kasa, página inicial">
+          <Link className="brand" href="/" aria-label="Kasa de renda, página inicial">
             <span className="brand-mark"><HouseMark /></span>
-            <span>kasa<span className="brand-dot">.</span></span>
+            <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <nav className="header-nav" aria-label="Navegação principal">
             <a href="#anuncios">Encontrar casa</a>
@@ -263,7 +263,7 @@ export default function Home({ searchParams }: PageProps) {
               <p className="eyebrow"><span /> O seu próximo lar começa aqui</p>
               <h1>Encontre um lugar<br />para <em>chamar de seu.</em></h1>
               <p className="hero-description">
-                Descubra casas para arrendar em Angola. Pesquise por bairro,
+                Encontre casa de renda em Angola. Explore anúncios por bairro,
                 município ou compartimento e fale directamente com quem anuncia.
               </p>
               <Suspense fallback={<div className="search-form" aria-hidden="true" />}>
@@ -336,11 +336,11 @@ export default function Home({ searchParams }: PageProps) {
         <div className="footer-inner">
           <Link className="brand footer-brand" href="/">
             <span className="brand-mark"><HouseMark /></span>
-            <span>kasa<span className="brand-dot">.</span></span>
+            <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <p>Um lugar para cada história. Feito para Angola.</p>
           <Link className="footer-admin-link" href="/admin/login">Admin</Link>
-          <span className="footer-copy">© Kasa</span>
+          <span className="footer-copy">© Kasa de renda</span>
         </div>
       </footer>
     </>

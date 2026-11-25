@@ -60,9 +60,31 @@ input {
   align-items: center;
   gap: 9px;
   color: var(--ink);
-  font-size: 25px;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.brand-subname {
+  color: var(--green);
+  font-size: 9px;
   font-weight: 750;
-  letter-spacing: -1.5px;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+}
+
+.brand-dot {
+  color: var(--orange);
 }
 
 .brand-mark {
@@ -81,10 +103,6 @@ input {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.brand-dot {
-  color: var(--orange);
 }
 
 .header-nav {
@@ -914,7 +932,14 @@ p {
 
 .footer-brand {
   gap: 8px;
-  font-size: 20px;
+}
+
+.footer-brand .brand-name {
+  font-size: 17px;
+}
+
+.footer-brand .brand-subname {
+  font-size: 7px;
 }
 
 .footer-brand .brand-mark {
@@ -1932,10 +1957,6 @@ p {
 
   .location-form {
     grid-template-columns: 1fr;
-  }
-
-  .brand {
-    font-size: 23px;
   }
 
   .header-nav {

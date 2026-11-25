@@ -3,13 +3,15 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Kasa — Casas para arrendar em Angola',
-    template: '%s | Kasa',
+    default: 'Casa de renda em Angola | Kasa de renda',
+    template: '%s | Kasa de renda',
   },
   description:
-    'Encontre casas para arrendar em Angola. Pesquise por bairro, município ou compartimento e contacte directamente quem anuncia.',
-  applicationName: 'Kasa',
+    'Encontre casa de renda em Angola na Kasa de renda. Pesquise casas para arrendar por bairro, município ou compartimento e contacte directamente quem anuncia.',
+  applicationName: 'Kasa de renda',
   keywords: [
+    'casa de renda',
+    'casas de renda em Angola',
     'casas para arrendar em Angola',
     'arrendamento',
     'aluguer de casas',
@@ -19,16 +21,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_AO',
-    siteName: 'Kasa',
-    title: 'Kasa — Casas para arrendar em Angola',
+    siteName: 'Kasa de renda',
+    title: 'Casa de renda em Angola | Kasa de renda',
     description:
-      'Descubra casas para arrendar em Angola e fale directamente com quem anuncia.',
+      'Descubra casa de renda em Angola, encontre anúncios por localização e fale directamente com quem anuncia.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kasa — Casas para arrendar em Angola',
+    title: 'Casa de renda em Angola | Kasa de renda',
     description:
-      'Descubra casas para arrendar em Angola e fale directamente com quem anuncia.',
+      'Descubra casa de renda em Angola, encontre anúncios por localização e fale directamente com quem anuncia.',
   },
   robots: {
     index: true,

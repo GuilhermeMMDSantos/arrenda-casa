@@ -17,12 +17,12 @@ export default function AdminLoginPage() {
             <path d="M3 23 24 5l21 18M31 16v-5h7v11" />
           </svg>
         </span>
-        <span>kasa<span className="brand-dot">.</span></span>
+        <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
       </Link>
       <section className="admin-auth-card">
         <p className="eyebrow"><span /> Área reservada</p>
         <h1>Administração</h1>
-        <p>Entra para gerir os anúncios publicados na Kasa.</p>
+        <p>Entra para gerir os anúncios publicados na Kasa de renda.</p>
         <AdminLoginForm />
       </section>
       <Link className="back-link" href="/">← Voltar à página inicial</Link>

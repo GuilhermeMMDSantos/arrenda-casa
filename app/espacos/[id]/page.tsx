@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/server'
 import { isUuid } from '@/lib/phone'
 import CommentForm from './comment-form'
 
-const defaultDescription = 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa.'
+const defaultDescription = 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa de renda.'
 
 function formatPrice(price: number) {
   return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
@@ -33,7 +33,7 @@ export async function generateMetadata({
 
   if (error) {
     console.error('Não foi possível gerar metadados para o anúncio:', error)
-    return { title: 'Casa para arrendar', description: defaultDescription }
+    return { title: 'Casa de renda para arrendar', description: defaultDescription }
   }
   if (!space) {
     return { title: 'Anúncio não encontrado', robots: { index: false, follow: false } }
@@ -44,11 +44,11 @@ export async function generateMetadata({
     space.bairros?.municipios?.nome,
     space.bairros?.municipios?.provincias?.nome,
   ].filter(Boolean).join(', ')
-  const title = location ? `Casa para arrendar em ${location}` : 'Casa para arrendar em Angola'
+  const title = location ? `Casa de renda para arrendar em ${location}` : 'Casa de renda para arrendar em Angola'
   const price = `${formatPrice(space.preco_arrendamento)} por mês`
   const description = location
-    ? `Casa para arrendar em ${location}, por ${price}. Veja fotografias e contacte directamente quem publicou o anúncio.`
-    : `Casa para arrendar em Angola, por ${price}. Veja fotografias e contacte directamente quem publicou o anúncio.`
+    ? `Casa de renda em ${location}, por ${price}. Veja fotografias e contacte directamente quem publicou o anúncio.`
+    : `Casa de renda em Angola, por ${price}. Veja fotografias e contacte directamente quem publicou o anúncio.`
 
   return {
     title,
@@ -134,14 +134,14 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="Kasa, página inicial">
+          <Link className="brand" href="/" aria-label="Kasa de renda, página inicial">
             <span className="brand-mark">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="m6 22 18-15 18 15v20H27V29h-6v13H6V22Z" />
                 <path d="M3 23 24 5l21 18M31 16v-5h7v11" />
               </svg>
             </span>
-            <span>kasa<span className="brand-dot">.</span></span>
+            <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <Link className="back-link" href="/">← Voltar aos anúncios</Link>
         </div>
@@ -152,7 +152,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
         <section className="detail-heading">
           <div>
             <p className="eyebrow"><span /> Anúncio de arrendamento</p>
-            <h1>Casa para arrendar</h1>
+            <h1>Casa de renda para arrendar</h1>
             <p className="detail-rent-price">{formatPrice(space.preco_arrendamento)}<span> / mês</span></p>
             <p className="detail-location">
               <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -254,10 +254,10 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
                 <path d="M3 23 24 5l21 18M31 16v-5h7v11" />
               </svg>
             </span>
-            <span>kasa<span className="brand-dot">.</span></span>
+            <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <p>Um lugar para cada história. Feito para Angola.</p>
-          <span className="footer-copy">© Kasa</span>
+          <span className="footer-copy">© Kasa de renda</span>
         </div>
       </footer>
     </>
