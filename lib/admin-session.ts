@@ -83,10 +83,15 @@ export async function clearAdminSession() {
 
 export function isSameOrigin(request: Request) {
   const origin = request.headers.get('origin')
-  if (!origin) return false
+  const host = request.headers.get('host')
+  if (!origin || !host) return false
 
   try {
-    return new URL(origin).origin === new URL(request.url).origin
+    const originUrl = new URL(origin)
+    const forwardedProtocol = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim()
+    const requestProtocol = forwardedProtocol ?? new URL(request.url).protocol.replace(/:$/, '')
+    return originUrl.host.toLowerCase() === host.toLowerCase() &&
+      originUrl.protocol === `${requestProtocol}:`
   } catch {
     return false
   }
