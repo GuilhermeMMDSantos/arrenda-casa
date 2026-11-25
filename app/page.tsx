@@ -339,7 +339,6 @@ export default function Home({ searchParams }: PageProps) {
             <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
           <p>Um lugar para cada história. Feito para Angola.</p>
-          <Link className="footer-admin-link" href="/admin/login">Admin</Link>
           <span className="footer-copy">© Kasa de renda</span>
         </div>
       </footer>

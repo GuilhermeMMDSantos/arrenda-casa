@@ -1789,15 +1789,6 @@ p {
   opacity: .6;
 }
 
-.footer-admin-link {
-  color: #879188;
-  font-size: 10px;
-}
-
-.footer-admin-link:hover {
-  color: var(--green);
-}
-
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: 1.05fr .95fr;
