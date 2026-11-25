@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kasa
 
-## Getting Started
+Plataforma de arrendamento de casas em Angola. A aplicação usa Next.js 16 e
+Supabase; a interface pública está em português (Angola).
 
-First, run the development server:
+## Desenvolvimento local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Configurar no `.env.local` as variáveis públicas:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Não colocar chaves `service_role` em variáveis `NEXT_PUBLIC_*`, no browser ou no
+controlo de versões. O acesso público da aplicação deve continuar limitado às
+políticas de leitura da base de dados.
 
-## Learn More
+## Estrutura actual
 
-To learn more about Next.js, take a look at the following resources:
+- A página inicial apresenta e pesquisa anúncios, com localização, fotos,
+  compartimentos e contacto directo pelo WhatsApp.
+- A página de cada casa apresenta as fotografias e os comentários já publicados.
+- Os dados públicos são lidos através do cliente Supabase do servidor, usando as
+  tabelas e relações `spaces`, `bairros`, `municipios`, `provincias`,
+  `compartimentos`, `tipos_compartimento` e `comments`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Próximos passos de backend
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+As políticas RLS fornecidas permitem leitura pública e reservam escrita ao
+backend. Publicação de anúncios, novos comentários, autenticação e moderação
+admin precisam de endpoints autenticados e de uma chave de serviço guardada
+apenas no ambiente de servidor. Validar também o número de telefone angolano
+antes de aceitar uma publicação ou comentário.
 
-## Deploy on Vercel
+As fotografias não devem passar pelo corpo de uma função Vercel. O backend deve
+autorizar cada upload e devolver um URL assinado do bucket `spaces`; o browser
+envia o ficheiro directamente para o Supabase Storage. Só depois de o upload
+ser confirmado o backend regista o caminho da imagem em `compartimentos`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verificações
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
