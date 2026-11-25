@@ -7,7 +7,7 @@ export async function GET() {
   const supabase = createAdminClient()
   const { data, error } = await supabase
     .from('spaces')
-    .select('id, numero_de_tel, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, tipos_compartimento ( nome ) )')
+    .select('id, numero_de_tel, preco_arrendamento, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, tipos_compartimento ( nome ) )')
     .order('created_at', { ascending: false })
     .limit(100)
 

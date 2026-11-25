@@ -26,6 +26,7 @@ export default function ListingForm() {
   const [municipalityId, setMunicipalityId] = useState('')
   const [neighborhoodId, setNeighborhoodId] = useState('')
   const [phone, setPhone] = useState('')
+  const [monthlyPrice, setMonthlyPrice] = useState('')
   const [street, setStreet] = useState('')
   const [rooms, setRooms] = useState<RoomDraft[]>([{ id: 'initial-room', typeId: '', file: null }])
   const [error, setError] = useState('')
@@ -128,6 +129,7 @@ export default function ListingForm() {
         body: JSON.stringify({
           draftId,
           numeroDeTel: phone,
+          precoArrendamento: monthlyPrice,
           bairroId: Number(neighborhoodId),
           rua: street,
           rooms: roomUploads.map(({ room, uploadId }) => ({
@@ -233,6 +235,25 @@ export default function ListingForm() {
             placeholder="+244 923 456 789"
           />
           <span className="form-hint">Obrigatório. Aceitamos números locais de 9 dígitos ou o formato internacional +244.</span>
+        </label>
+      </fieldset>
+
+      <fieldset disabled={pending || loading || !listingOptionsReady}>
+        <legend>Preço de arrendamento</legend>
+        <label>
+          Valor mensal em kwanzas (Kz)
+          <input
+            required
+            type="number"
+            min="0.01"
+            max="9999999999.99"
+            step="0.01"
+            inputMode="numeric"
+            value={monthlyPrice}
+            onChange={(event) => setMonthlyPrice(event.target.value)}
+            placeholder="Ex.: 150000"
+          />
+          <span className="form-hint">Indica o valor do arrendamento por mês, em Kz.</span>
         </label>
       </fieldset>
 

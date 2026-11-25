@@ -640,6 +640,19 @@ p {
   letter-spacing: -.3px;
 }
 
+.space-price {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.space-price span {
+  color: #78827b;
+  font-size: 10px;
+  font-weight: 450;
+}
+
 .space-street {
   margin-bottom: 13px;
   color: #8a928b;
@@ -971,6 +984,19 @@ p {
   font-size: 35px;
   font-weight: 630;
   letter-spacing: -1.5px;
+}
+
+.detail-rent-price {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.detail-rent-price span {
+  color: #78827b;
+  font-size: 12px;
+  font-weight: 450;
 }
 
 .detail-location {
@@ -1613,6 +1639,13 @@ p {
 .admin-space-info h2 {
   margin: 0 0 5px;
   font-size: 14px;
+}
+
+.admin-space-info .admin-space-price {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .admin-space-info p {

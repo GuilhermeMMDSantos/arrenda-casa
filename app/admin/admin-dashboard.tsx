@@ -8,6 +8,7 @@ import LocationManager from './location-manager'
 type AdminSpace = {
   id: string
   numero_de_tel: string
+  preco_arrendamento: number
   rua: string | null
   created_at: string
   photoUrl: string | null
@@ -24,6 +25,10 @@ function locationOf(space: AdminSpace) {
     space.bairros?.municipios?.nome,
     space.bairros?.municipios?.provincias?.nome,
   ].filter(Boolean).join(', ')
+}
+
+function formatPrice(price: number) {
+  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz / mês`
 }
 
 export default function AdminDashboard({ email }: { email: string }) {
@@ -119,6 +124,7 @@ export default function AdminDashboard({ email }: { email: string }) {
               )}
               <div className="admin-space-info">
                 <h2>{locationOf(space)}</h2>
+                <p className="admin-space-price">{formatPrice(space.preco_arrendamento)}</p>
                 <p>{space.rua || 'Rua não indicada'}</p>
                 <p>{space.compartimentos.map((room) => room.tipos_compartimento?.nome).filter(Boolean).join(' · ') || 'Sem compartimentos'}</p>
                 <a href={`/espacos/${space.id}`} target="_blank" rel="noreferrer">Ver publicação ↗</a>

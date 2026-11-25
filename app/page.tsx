@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 type SpaceRecord = {
   id: string
   numero_de_tel: string
+  preco_arrendamento: number
   rua: string | null
   created_at: string
   bairros: {
@@ -34,6 +35,10 @@ function formatPhone(phone: string) {
   return `+244 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`
 }
 
+function formatPrice(price: number) {
+  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
+}
+
 function locationOf(space: SpaceRecord) {
   const neighborhood = space.bairros?.nome ?? 'Localização não indicada'
   const municipality = space.bairros?.municipios?.nome
@@ -59,7 +64,7 @@ async function getSpaces(): Promise<{ spaces: SpaceRecord[]; hasError: boolean }
   const { data, error } = await supabase
     .from('spaces')
     .select(
-      'id, numero_de_tel, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, tipos_compartimento ( nome ) )'
+      'id, numero_de_tel, preco_arrendamento, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, tipos_compartimento ( nome ) )'
     )
     .order('created_at', { ascending: false })
     .limit(60)
@@ -123,6 +128,7 @@ function SpaceCard({ space }: { space: SpaceRecord }) {
           {locationOf(space)}
         </p>
         <h3>Casa para arrendar</h3>
+        <p className="space-price">{formatPrice(space.preco_arrendamento)}<span> / mês</span></p>
         <p className="space-street">{space.rua || 'Rua não indicada'}</p>
         <div className="room-tags" aria-label="Compartimentos">
           {rooms.slice(0, 3).map((room) => (

@@ -9,6 +9,10 @@ import CommentForm from './comment-form'
 
 const defaultDescription = 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa.'
 
+function formatPrice(price: number) {
+  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -22,10 +26,10 @@ export async function generateMetadata({
   const supabase = await createClient()
   const { data: space, error } = await supabase
     .from('spaces')
-    .select('bairros ( nome, municipios ( nome, provincias ( nome ) ) )')
+    .select('preco_arrendamento, bairros ( nome, municipios ( nome, provincias ( nome ) ) )')
     .eq('id', id)
     .maybeSingle()
-    .returns<Pick<SpaceDetailsRecord, 'bairros'> | null>()
+    .returns<Pick<SpaceDetailsRecord, 'bairros' | 'preco_arrendamento'> | null>()
 
   if (error) {
     console.error('Não foi possível gerar metadados para o anúncio:', error)
@@ -41,9 +45,10 @@ export async function generateMetadata({
     space.bairros?.municipios?.provincias?.nome,
   ].filter(Boolean).join(', ')
   const title = location ? `Casa para arrendar em ${location}` : 'Casa para arrendar em Angola'
+  const price = `${formatPrice(space.preco_arrendamento)} por mês`
   const description = location
-    ? `Veja fotografias e compartimentos desta casa para arrendar em ${location}. Contacte directamente quem publicou o anúncio.`
-    : defaultDescription
+    ? `Casa para arrendar em ${location}, por ${price}. Veja fotografias e contacte directamente quem publicou o anúncio.`
+    : `Casa para arrendar em Angola, por ${price}. Veja fotografias e contacte directamente quem publicou o anúncio.`
 
   return {
     title,
@@ -55,6 +60,7 @@ export async function generateMetadata({
 type SpaceDetailsRecord = {
   id: string
   numero_de_tel: string
+  preco_arrendamento: number
   rua: string | null
   created_at: string
   bairros: {
@@ -95,7 +101,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
   const { data: space, error } = await supabase
     .from('spaces')
     .select(
-      'id, numero_de_tel, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, created_at, tipos_compartimento ( nome ) ), comments ( id, numero_de_tel, body, created_at )'
+      'id, numero_de_tel, preco_arrendamento, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, created_at, tipos_compartimento ( nome ) ), comments ( id, numero_de_tel, body, created_at )'
     )
     .eq('id', id)
     .maybeSingle()
@@ -147,6 +153,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
           <div>
             <p className="eyebrow"><span /> Anúncio de arrendamento</p>
             <h1>Casa para arrendar</h1>
+            <p className="detail-rent-price">{formatPrice(space.preco_arrendamento)}<span> / mês</span></p>
             <p className="detail-location">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" />

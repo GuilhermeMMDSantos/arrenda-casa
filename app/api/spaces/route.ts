@@ -11,10 +11,12 @@ const extensionContentTypes: Record<string, string> = {
   webp: 'image/webp',
 }
 const maximumImageBytes = 8 * 1024 * 1024
+const monthlyPricePattern = /^(?:0|[1-9]\d{0,9})(?:\.\d{1,2})?$/
 
 type PublishRequest = {
   draftId?: unknown
   numeroDeTel?: unknown
+  precoArrendamento?: unknown
   bairroId?: unknown
   rua?: unknown
   rooms?: unknown
@@ -48,10 +50,21 @@ export async function POST(request: Request) {
 
   const input = body.data as PublishRequest
   const phone = typeof input?.numeroDeTel === 'string' ? normalizeAngolaPhone(input.numeroDeTel) : null
+  const monthlyPrice = input?.precoArrendamento
+  const monthlyPriceNumber = typeof monthlyPrice === 'string' ? Number(monthlyPrice) : Number.NaN
   const neighborhoodId = Number(input?.bairroId)
   const street = typeof input?.rua === 'string' ? input.rua.trim() : ''
-  if (!isUuid(input?.draftId) || !phone || !Number.isInteger(neighborhoodId) || neighborhoodId < 1) {
-    return Response.json({ error: 'Indica um telefone angolano e um bairro válidos.' }, { status: 400 })
+  if (
+    !isUuid(input?.draftId) ||
+    !phone ||
+    typeof monthlyPrice !== 'string' ||
+    !monthlyPricePattern.test(monthlyPrice) ||
+    !Number.isFinite(monthlyPriceNumber) ||
+    monthlyPriceNumber <= 0 ||
+    !Number.isInteger(neighborhoodId) ||
+    neighborhoodId < 1
+  ) {
+    return Response.json({ error: 'Indica um telefone angolano, um preço mensal em Kz e um bairro válidos.' }, { status: 400 })
   }
   if (street.length > 200) {
     return Response.json({ error: 'A rua não pode exceder 200 caracteres.' }, { status: 400 })
@@ -126,6 +139,7 @@ export async function POST(request: Request) {
   const insertSpace = await supabase.from('spaces').insert({
     id: spaceId,
     numero_de_tel: phone,
+    preco_arrendamento: monthlyPrice,
     bairro_id: neighborhoodId,
     rua: street || null,
   })
