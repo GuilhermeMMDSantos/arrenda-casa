@@ -19,12 +19,15 @@ SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 ADMIN_EMAIL=
 ADMIN_SESSION_SECRET=
+CRON_SECRET=
 ```
 
 `SUPABASE_SERVICE_ROLE_KEY` e `ADMIN_SESSION_SECRET` são segredos de servidor:
 nunca os prefixar com `NEXT_PUBLIC_`, enviar ao browser ou guardar no controlo
 de versões. Gera o segredo de sessão com `openssl rand -base64 32`. Configura as
 mesmas variáveis privadas no ambiente de produção da Vercel.
+Gera `CRON_SECRET` com `openssl rand -hex 32` e configura-o no ambiente
+Production da Vercel; o valor protege a rota de limpeza automática.
 
 ## Estrutura actual
 
@@ -37,6 +40,8 @@ mesmas variáveis privadas no ambiente de produção da Vercel.
 - `/admin/login` autentica a conta admin e `/admin` permite apagar anúncios e
   respectivos ficheiros do Storage, além de criar, editar e apagar municípios e
   bairros.
+- Os anúncios e respectivas fotografias são apagados automaticamente quando
+  completam 30 dias. A limpeza é executada diariamente às 02:00 UTC pela Vercel.
 - Os dados públicos são lidos através do cliente Supabase do servidor, usando as
   tabelas e relações `spaces`, `bairros`, `municipios`, `provincias`,
   `compartimentos`, `tipos_compartimento` e `comments`.
@@ -64,6 +69,12 @@ O acesso admin usa um cookie HTTP-only, SameSite strict e assinado com
 `ADMIN_SESSION_SECRET`, com validade de 12 horas. A tabela `utilizadores` não
 tem coluna de função no schema fornecido; por isso, apenas a conta cujo email
 corresponde a `ADMIN_EMAIL` pode iniciar sessão como admin.
+
+A limpeza automática é configurada em `vercel.json` e protegida por
+`CRON_SECRET`. Define esse segredo na Vercel antes do deploy de produção; a
+Vercel não executa Cron Jobs em deployments de preview. Cada execução processa
+até 50 anúncios expirados, incluindo as fotografias do Storage; se houver mais,
+as execuções diárias seguintes continuam a limpeza.
 
 ## Verificações
 
