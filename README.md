@@ -35,7 +35,8 @@ mesmas variáveis privadas no ambiente de produção da Vercel.
 - A página de cada casa apresenta as fotografias, aceita comentários com telefone
   angolano e apresenta os comentários já publicados.
 - `/admin/login` autentica a conta admin e `/admin` permite apagar anúncios e
-  respectivos ficheiros do Storage.
+  respectivos ficheiros do Storage, além de criar, editar e apagar municípios e
+  bairros.
 - Os dados públicos são lidos através do cliente Supabase do servidor, usando as
   tabelas e relações `spaces`, `bairros`, `municipios`, `provincias`,
   `compartimentos`, `tipos_compartimento` e `comments`.
