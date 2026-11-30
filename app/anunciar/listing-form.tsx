@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 
 type Province = { id: number; nome: string }
@@ -20,7 +20,6 @@ type SignedFile = { id: string; path: string; token: string }
 const maximumImageBytes = 8 * 1024 * 1024
 
 export default function ListingForm() {
-  const router = useRouter()
   const [lookups, setLookups] = useState<Lookups | null>(null)
   const [provinceId, setProvinceId] = useState('')
   const [municipalityId, setMunicipalityId] = useState('')
@@ -32,6 +31,7 @@ export default function ListingForm() {
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -68,6 +68,16 @@ export default function ListingForm() {
     lookups.bairros.length &&
     lookups.tipos.length
   )
+
+  if (submitted) {
+    return (
+      <section className="publish-confirmation" role="status">
+        <h2>Anúncio enviado para aprovação</h2>
+        <p>O administrador irá rever o anúncio. Só ficará visível ao público depois de ser aprovado.</p>
+        <Link href="/">Voltar à página inicial</Link>
+      </section>
+    )
+  }
 
   function updateRoom(id: string, update: Partial<RoomDraft>) {
     setRooms((current) => current.map((room) => room.id === id ? { ...room, ...update } : room))
@@ -144,8 +154,7 @@ export default function ListingForm() {
         throw new Error(publishResult.error ?? 'Não foi possível publicar o anúncio.')
       }
 
-      router.push(`/espacos/${publishResult.id}`)
-      router.refresh()
+      setSubmitted(true)
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : 'Não foi possível publicar o anúncio.'
       if (draftId) {

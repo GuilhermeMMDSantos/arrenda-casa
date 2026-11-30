@@ -11,12 +11,28 @@ type AdminSpace = {
   preco_arrendamento: number
   rua: string | null
   created_at: string
+  approved: boolean
   photoUrl: string | null
   bairros: {
     nome: string
     municipios: { nome: string; provincias: { nome: string } | null } | null
   } | null
   compartimentos: { id: string; foto_path: string; tipos_compartimento: { nome: string } | null }[]
+}
+
+type AdminComment = {
+  id: string
+  space_id: string
+  numero_de_tel: string
+  body: string
+  approved: boolean
+  created_at: string
+  spaces: {
+    bairros: {
+      nome: string
+      municipios: { nome: string; provincias: { nome: string } | null } | null
+    } | null
+  } | null
 }
 
 function locationOf(space: AdminSpace) {
@@ -27,6 +43,21 @@ function locationOf(space: AdminSpace) {
   ].filter(Boolean).join(', ')
 }
 
+function locationOfComment(comment: AdminComment) {
+  const neighborhood = comment.spaces?.bairros
+  return [
+    neighborhood?.nome,
+    neighborhood?.municipios?.nome,
+    neighborhood?.municipios?.provincias?.nome,
+  ].filter(Boolean).join(', ') || 'Anúncio sem localização'
+}
+
+function formatPhone(phone: string) {
+  const digits = phone.replace(/\D/g, '')
+  const local = digits.startsWith('244') ? digits.slice(3) : digits
+  return `+244 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`
+}
+
 function formatPrice(price: number) {
   return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz / mês`
 }
@@ -34,10 +65,14 @@ function formatPrice(price: number) {
 export default function AdminDashboard({ email }: { email: string }) {
   const router = useRouter()
   const [spaces, setSpaces] = useState<AdminSpace[]>([])
+  const [comments, setComments] = useState<AdminComment[]>([])
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(true)
+  const [commentsLoading, setCommentsLoading] = useState(true)
   const [deletingId, setDeletingId] = useState('')
+  const [updatingId, setUpdatingId] = useState('')
+  const [commentActionId, setCommentActionId] = useState('')
 
   useEffect(() => {
     let active = true
@@ -58,6 +93,27 @@ export default function AdminDashboard({ email }: { email: string }) {
     return () => { active = false }
   }, [router])
 
+  useEffect(() => {
+    let active = true
+    fetch('/api/admin/comments')
+      .then(async (response) => {
+        const result = await response.json() as { comments?: AdminComment[]; error?: string }
+        if (response.status === 401) {
+          router.replace('/admin/login')
+          return
+        }
+        if (!response.ok || !result.comments) {
+          throw new Error(result.error ?? 'Não foi possível carregar os comentários.')
+        }
+        if (active) setComments(result.comments)
+      })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Não foi possível carregar os comentários.')
+      })
+      .finally(() => { if (active) setCommentsLoading(false) })
+    return () => { active = false }
+  }, [router])
+
   async function removeSpace(space: AdminSpace) {
     if (!window.confirm(`Apagar definitivamente o anúncio em ${locationOf(space)}?`)) return
     setError('')
@@ -74,6 +130,80 @@ export default function AdminDashboard({ email }: { email: string }) {
       setError(cause instanceof Error ? cause.message : 'Não foi possível apagar o anúncio.')
     } finally {
       setDeletingId('')
+    }
+  }
+
+  async function updateApproval(space: AdminSpace) {
+    const approved = !space.approved
+    setError('')
+    setNotice('')
+    setUpdatingId(space.id)
+
+    try {
+      const response = await fetch(`/api/admin/spaces/${space.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved }),
+      })
+      const result = await response.json() as { approved?: boolean; error?: string }
+      if (!response.ok || result.approved !== approved) {
+        throw new Error(result.error ?? 'Não foi possível actualizar o anúncio.')
+      }
+      setSpaces((current) => current.map((item) => item.id === space.id ? { ...item, approved } : item))
+      setNotice(approved ? 'Anúncio aprovado e publicado.' : 'Anúncio retirado do público.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível actualizar o anúncio.')
+    } finally {
+      setUpdatingId('')
+    }
+  }
+
+  async function updateCommentApproval(comment: AdminComment) {
+    const approved = !comment.approved
+    setError('')
+    setNotice('')
+    setCommentActionId(comment.id)
+
+    try {
+      const response = await fetch(`/api/admin/comments/${comment.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved }),
+      })
+      const result = await response.json() as { approved?: boolean; error?: string }
+      if (!response.ok || result.approved !== approved) {
+        throw new Error(result.error ?? 'Não foi possível actualizar o comentário.')
+      }
+      setComments((current) => current
+        .map((item) => item.id === comment.id ? { ...item, approved } : item)
+        .sort((first, second) =>
+          Number(first.approved) - Number(second.approved) ||
+          Date.parse(second.created_at) - Date.parse(first.created_at)
+        ))
+      setNotice(approved ? 'Comentário aprovado.' : 'Comentário retirado do público.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível actualizar o comentário.')
+    } finally {
+      setCommentActionId('')
+    }
+  }
+
+  async function removeComment(comment: AdminComment) {
+    if (!window.confirm(`Apagar definitivamente o comentário em ${locationOfComment(comment)}?`)) return
+    setError('')
+    setNotice('')
+    setCommentActionId(comment.id)
+
+    try {
+      const response = await fetch(`/api/admin/comments/${comment.id}`, { method: 'DELETE' })
+      const result = await response.json() as { error?: string }
+      if (!response.ok) throw new Error(result.error ?? 'Não foi possível apagar o comentário.')
+      setComments((current) => current.filter((item) => item.id !== comment.id))
+      setNotice('Comentário apagado.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível apagar o comentário.')
+    } finally {
+      setCommentActionId('')
     }
   }
 
@@ -101,7 +231,7 @@ export default function AdminDashboard({ email }: { email: string }) {
       <header className="admin-page-heading">
         <div>
           <p className="eyebrow"><span /> Moderação da plataforma</p>
-          <h1>Anúncios publicados</h1>
+          <h1>Moderação de anúncios e comentários</h1>
           <p>Sessão iniciada como {email}</p>
         </div>
         <button className="admin-logout" type="button" onClick={logout}>Terminar sessão</button>
@@ -112,7 +242,7 @@ export default function AdminDashboard({ email }: { email: string }) {
       {loading ? (
         <p className="admin-empty">A carregar anúncios…</p>
       ) : spaces.length === 0 ? (
-        <p className="admin-empty">Ainda não existem anúncios publicados.</p>
+        <p className="admin-empty">Ainda não existem anúncios para moderar.</p>
       ) : (
         <div className="admin-space-list">
           {spaces.map((space) => (
@@ -124,23 +254,96 @@ export default function AdminDashboard({ email }: { email: string }) {
               )}
               <div className="admin-space-info">
                 <h2>{locationOf(space)}</h2>
+                <p className={`admin-space-status ${space.approved ? 'is-approved' : 'is-pending'}`}>
+                  {space.approved ? 'Publicado' : 'A aguardar aprovação'}
+                </p>
                 <p className="admin-space-price">{formatPrice(space.preco_arrendamento)}</p>
                 <p>{space.rua || 'Rua não indicada'}</p>
                 <p>{space.compartimentos.map((room) => room.tipos_compartimento?.nome).filter(Boolean).join(' · ') || 'Sem compartimentos'}</p>
-                <a href={`/espacos/${space.id}`} target="_blank" rel="noreferrer">Ver publicação ↗</a>
+                {space.approved && <a href={`/espacos/${space.id}`} target="_blank" rel="noreferrer">Ver publicação ↗</a>}
               </div>
-              <button
-                className="admin-delete"
-                type="button"
-                disabled={deletingId === space.id}
-                onClick={() => removeSpace(space)}
-              >
-                {deletingId === space.id ? 'A apagar…' : 'Apagar publicação'}
-              </button>
+              <div className="admin-space-actions">
+                <button
+                  className={`admin-approval ${space.approved ? 'is-published' : ''}`}
+                  type="button"
+                  disabled={deletingId === space.id || updatingId === space.id}
+                  onClick={() => updateApproval(space)}
+                >
+                  {updatingId === space.id
+                    ? 'A guardar…'
+                    : space.approved
+                      ? 'Retirar do público'
+                      : 'Aprovar e publicar'}
+                </button>
+                <button
+                  className="admin-delete"
+                  type="button"
+                  disabled={deletingId === space.id || updatingId === space.id}
+                  onClick={() => removeSpace(space)}
+                >
+                  {deletingId === space.id ? 'A apagar…' : 'Apagar anúncio'}
+                </button>
+              </div>
             </article>
           ))}
         </div>
       )}
+      <section className="admin-comments-section">
+        <div className="admin-comments-heading">
+          <div>
+            <h2>Moderação de comentários</h2>
+            <p>O comentário só aparece se for aprovado e o anúncio também estiver público.</p>
+          </div>
+          <span>{comments.filter((comment) => !comment.approved).length} pendentes</span>
+        </div>
+        {commentsLoading ? (
+          <p className="admin-empty">A carregar comentários…</p>
+        ) : comments.length === 0 ? (
+          <p className="admin-empty">Ainda não existem comentários para moderar.</p>
+        ) : (
+          <div className="admin-comment-list">
+            {comments.map((comment) => (
+              <article className="admin-comment-card" key={comment.id}>
+                <div className="admin-comment-content">
+                  <p className={`admin-space-status ${comment.approved ? 'is-approved' : 'is-pending'}`}>
+                    {comment.approved ? 'Aprovado' : 'A aguardar aprovação'}
+                  </p>
+                  <h3>{locationOfComment(comment)}</h3>
+                  <p className="admin-comment-meta">
+                    {formatPhone(comment.numero_de_tel)} ·{' '}
+                    <time dateTime={comment.created_at}>
+                      {new Intl.DateTimeFormat('pt-AO', { dateStyle: 'medium' }).format(new Date(comment.created_at))}
+                    </time>
+                  </p>
+                  <p className="admin-comment-body">{comment.body}</p>
+                </div>
+                <div className="admin-comment-actions">
+                  <button
+                    className={`admin-approval ${comment.approved ? 'is-published' : ''}`}
+                    type="button"
+                    disabled={commentActionId === comment.id}
+                    onClick={() => updateCommentApproval(comment)}
+                  >
+                    {commentActionId === comment.id
+                      ? 'A guardar…'
+                      : comment.approved
+                        ? 'Retirar do público'
+                        : 'Aprovar comentário'}
+                  </button>
+                  <button
+                    className="admin-delete"
+                    type="button"
+                    disabled={commentActionId === comment.id}
+                    onClick={() => removeComment(comment)}
+                  >
+                    {commentActionId === comment.id ? 'A guardar…' : 'Apagar comentário'}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
     </main>
   )
 }

@@ -28,6 +28,7 @@ export async function generateMetadata({
     .from('spaces')
     .select('preco_arrendamento, bairros ( nome, municipios ( nome, provincias ( nome ) ) )')
     .eq('id', id)
+    .eq('approved', true)
     .maybeSingle()
     .returns<Pick<SpaceDetailsRecord, 'bairros' | 'preco_arrendamento'> | null>()
 
@@ -104,6 +105,8 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
       'id, numero_de_tel, preco_arrendamento, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, created_at, tipos_compartimento ( nome ) ), comments ( id, numero_de_tel, body, created_at )'
     )
     .eq('id', id)
+    .eq('approved', true)
+    .eq('comments.approved', true)
     .maybeSingle()
     .returns<SpaceDetailsRecord | null>()
 

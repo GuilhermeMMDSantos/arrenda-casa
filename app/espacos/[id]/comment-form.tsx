@@ -1,19 +1,19 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
 
 export default function CommentForm({ spaceId }: { spaceId: string }) {
-  const router = useRouter()
   const [phone, setPhone] = useState('')
   const [body, setBody] = useState('')
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [pending, setPending] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending) return
     setError('')
+    setNotice('')
     setPending(true)
 
     try {
@@ -22,14 +22,18 @@ export default function CommentForm({ spaceId }: { spaceId: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ numeroDeTel: phone, body }),
       })
-      const result = await response.json() as { error?: string }
-      if (!response.ok) throw new Error(result.error ?? 'Não foi possível publicar o comentário.')
+      const result = await response.json() as { error?: string; pendingApproval?: boolean }
+      if (!response.ok) throw new Error(result.error ?? 'Não foi possível enviar o comentário.')
 
       setPhone('')
       setBody('')
-      router.refresh()
+      setNotice(
+        result.pendingApproval
+          ? 'O comentário foi enviado e ficará visível depois da aprovação do administrador.'
+          : 'O comentário foi enviado.'
+      )
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível publicar o comentário.')
+      setError(cause instanceof Error ? cause.message : 'Não foi possível enviar o comentário.')
     } finally {
       setPending(false)
     }
@@ -38,7 +42,7 @@ export default function CommentForm({ spaceId }: { spaceId: string }) {
   return (
     <form className="comment-form" onSubmit={submit}>
       <h3>Deixe um comentário</h3>
-      <p>Indique o seu telefone angolano para que as pessoas possam responder-lhe.</p>
+      <p>Indique o seu telefone angolano. O comentário será revisto antes de ficar público.</p>
       <label>
         Telefone
         <input
@@ -64,8 +68,9 @@ export default function CommentForm({ spaceId }: { spaceId: string }) {
         />
       </label>
       {error && <p className="form-error" role="alert">{error}</p>}
+      {notice && <p className="comment-notice" role="status">{notice}</p>}
       <button className="comment-submit" type="submit" disabled={pending}>
-        {pending ? 'A publicar…' : 'Publicar comentário'}
+        {pending ? 'A enviar…' : 'Enviar comentário'}
       </button>
     </form>
   )

@@ -138,6 +138,7 @@ export async function POST(request: Request) {
   const spaceId = randomUUID()
   const insertSpace = await supabase.from('spaces').insert({
     id: spaceId,
+    approved: false,
     numero_de_tel: phone,
     preco_arrendamento: monthlyPrice,
     bairro_id: neighborhoodId,

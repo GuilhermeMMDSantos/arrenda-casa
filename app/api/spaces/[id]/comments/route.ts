@@ -36,6 +36,7 @@ export async function POST(
     .from('spaces')
     .select('id')
     .eq('id', id)
+    .eq('approved', true)
     .maybeSingle()
   if (spaceError) {
     console.error('Não foi possível verificar o anúncio do comentário:', spaceError)
@@ -45,14 +46,14 @@ export async function POST(
 
   const { data: createdComment, error } = await supabase
     .from('comments')
-    .insert({ space_id: id, numero_de_tel: phone, body: comment })
-    .select('id, numero_de_tel, body, created_at')
+    .insert({ space_id: id, numero_de_tel: phone, body: comment, approved: false })
+    .select('id')
     .single()
 
   if (error) {
     console.error('Não foi possível criar o comentário:', error)
-    return Response.json({ error: 'Não foi possível publicar o comentário.' }, { status: 500 })
+    return Response.json({ error: 'Não foi possível enviar o comentário.' }, { status: 500 })
   }
 
-  return Response.json({ comment: createdComment }, { status: 201 })
+  return Response.json({ commentId: createdComment.id, pendingApproval: true }, { status: 201 })
 }

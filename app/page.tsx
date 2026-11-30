@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
+import SearchFormClient from './search-form'
 
 type SpaceRecord = {
   id: string
@@ -39,6 +40,38 @@ function formatPrice(price: number) {
   return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
 }
 
+const pluralRoomNames: Record<string, string> = {
+  Sala: 'Salas',
+  Quarto: 'Quartos',
+  Cozinha: 'Cozinhas',
+  'Casa de banho': 'Casas de banho',
+  'Sala de jantar': 'Salas de jantar',
+  Varanda: 'Varandas',
+  Escritório: 'Escritórios',
+  Garagem: 'Garagens',
+  Quintal: 'Quintais',
+  Lavandaria: 'Lavandarias',
+  Despensa: 'Despensas',
+}
+
+function summarizeRooms(compartments: SpaceRecord['compartimentos']) {
+  const counts = new Map<string, number>()
+  for (const compartment of compartments) {
+    const name = compartment.tipos_compartimento?.nome ?? 'Compartimento'
+    counts.set(name, (counts.get(name) ?? 0) + 1)
+  }
+  return Array.from(counts, ([name, count]) => ({ name, count }))
+}
+
+function formatRoomSummary({ name, count }: { name: string; count: number }) {
+  const normalizedName = name.toLocaleLowerCase('pt')
+  if (count === 1) return `1 ${normalizedName}`
+  const pluralName = pluralRoomNames[name]
+  return pluralName
+    ? `${count} ${pluralName.toLocaleLowerCase('pt')}`
+    : `${count} × ${normalizedName}`
+}
+
 function locationOf(space: SpaceRecord) {
   const neighborhood = space.bairros?.nome ?? 'Localização não indicada'
   const municipality = space.bairros?.municipios?.nome
@@ -66,6 +99,7 @@ async function getSpaces(): Promise<{ spaces: SpaceRecord[]; hasError: boolean }
     .select(
       'id, numero_de_tel, preco_arrendamento, rua, created_at, bairros ( nome, municipios ( nome, provincias ( nome ) ) ), compartimentos ( id, foto_path, tipos_compartimento ( nome ) )'
     )
+    .eq('approved', true)
     .order('created_at', { ascending: false })
     .limit(60)
     .returns<SpaceRecord[]>()
@@ -94,7 +128,7 @@ function HouseMark() {
 
 function SpaceCard({ space }: { space: SpaceRecord }) {
   const cover = space.compartimentos[0]
-  const rooms = [...new Set(space.compartimentos.map((room) => room.tipos_compartimento?.nome).filter(Boolean))]
+  const rooms = summarizeRooms(space.compartimentos)
 
   return (
     <article className="space-card">
@@ -131,10 +165,9 @@ function SpaceCard({ space }: { space: SpaceRecord }) {
         <p className="space-price">{formatPrice(space.preco_arrendamento)}<span> / mês</span></p>
         <p className="space-street">{space.rua || 'Rua não indicada'}</p>
         <div className="room-tags" aria-label="Compartimentos">
-          {rooms.slice(0, 3).map((room) => (
-            <span key={room}>{room}</span>
+          {rooms.map((room) => (
+            <span key={room.name}>{formatRoomSummary(room)}</span>
           ))}
-          {rooms.length > 3 && <span>+{rooms.length - 3}</span>}
           {rooms.length === 0 && <span>Detalhes por confirmar</span>}
         </div>
         <div className="space-card-footer">
@@ -169,24 +202,7 @@ type PageProps = {
 async function SearchForm({ searchParams }: PageProps) {
   const { q } = await searchParams
   const query = q?.trim() ?? ''
-
-  return (
-    <form className="search-form" action="/" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10.8" cy="10.8" r="6.8" />
-        <path d="m16 16 5 5" />
-      </svg>
-      <label className="visually-hidden" htmlFor="house-search">Localização ou compartimento</label>
-      <input
-        id="house-search"
-        name="q"
-        type="search"
-        placeholder="Bairro, município ou compartimento..."
-        defaultValue={query}
-      />
-      <button type="submit">Pesquisar <span aria-hidden="true">→</span></button>
-    </form>
-  )
+  return <SearchFormClient key={query} query={query} />
 }
 
 async function Listings({ searchParams }: PageProps) {

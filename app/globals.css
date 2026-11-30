@@ -1504,6 +1504,32 @@ p {
   line-height: 1.6;
 }
 
+.publish-confirmation {
+  padding: 28px;
+  border: 1px solid #dfe8df;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.publish-confirmation h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.publish-confirmation p {
+  margin: 0 0 16px;
+  color: #78827b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.publish-confirmation a {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 650;
+}
+
 .form-error {
   margin: 0 0 14px;
   padding: 10px 12px;
@@ -1511,6 +1537,17 @@ p {
   border-radius: 5px;
   color: #8d503d;
   background: #fff8f5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.comment-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #d5e5d7;
+  border-radius: 5px;
+  color: #426d4b;
+  background: #f2f8f2;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1679,6 +1716,24 @@ p {
   font-size: 10px;
 }
 
+.admin-space-info .admin-space-status {
+  width: fit-content;
+  margin: 0 0 7px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  font-weight: 650;
+}
+
+.admin-space-status.is-pending {
+  color: #805c2d;
+  background: #fbf2df;
+}
+
+.admin-space-status.is-approved {
+  color: #3e6e4a;
+  background: #eaf3eb;
+}
+
 .admin-space-info a {
   margin-top: 8px;
   display: inline-block;
@@ -1704,6 +1759,36 @@ p {
   opacity: .65;
 }
 
+.admin-space-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+
+.admin-approval {
+  min-height: 37px;
+  padding: 0 11px;
+  border: 1px solid #cddfce;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--green);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.admin-approval.is-published {
+  border-color: #dfe4dc;
+  color: #546359;
+  background: #fff;
+}
+
+.admin-approval:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
 .admin-empty {
   padding: 35px 20px;
   border: 1px dashed #dfe4db;
@@ -1711,6 +1796,94 @@ p {
   color: #78827b;
   text-align: center;
   font-size: 12px;
+}
+
+.admin-comments-section {
+  margin-top: 42px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-comments-heading {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-comments-heading h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.admin-comments-heading p {
+  margin: 0;
+  color: #78827b;
+  font-size: 11px;
+}
+
+.admin-comments-heading > span {
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: #805c2d;
+  background: #fbf2df;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.admin-comment-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-comment-card {
+  min-width: 0;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #e8e9e1;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.admin-comment-content h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+
+.admin-comment-content .admin-space-status {
+  width: fit-content;
+  margin: 0 0 7px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.admin-comment-meta {
+  margin: 0 0 9px;
+  color: #7d887f;
+  font-size: 10px;
+}
+
+.admin-comment-body {
+  margin: 0;
+  color: #46534a;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.admin-comment-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
 }
 
 .admin-notice {
@@ -1970,6 +2143,15 @@ p {
     grid-template-columns: 125px 1fr;
   }
 
+  .admin-comment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-comment-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
   .location-form {
     grid-template-columns: 1fr 1fr;
   }
@@ -1985,8 +2167,13 @@ p {
   }
 
   .admin-delete {
+    grid-column: auto;
+  }
+
+  .admin-space-actions {
     grid-column: 2;
     justify-self: start;
+    align-items: flex-start;
   }
 }
 
@@ -2068,6 +2255,12 @@ p {
     align-items: flex-start;
   }
 
+  .admin-comments-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .admin-page-heading h1 {
     font-size: 25px;
   }
@@ -2088,7 +2281,7 @@ p {
   }
 
   .admin-delete {
-    grid-column: 2;
+    grid-column: auto;
   }
 
   .admin-auth-card {
