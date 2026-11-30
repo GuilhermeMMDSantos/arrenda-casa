@@ -272,7 +272,7 @@ export default function LocationManager() {
             const nextKind = event.target.value as Kind
             setKind(nextKind)
             setProvinceId('')
-            setMunicipalityId('')
+            setMunicipalityId(nextKind === 'bairro' ? selectedMunicipalityId : '')
           }}>
             {Object.entries(labels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
           </select>

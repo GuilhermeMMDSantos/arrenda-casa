@@ -1,7 +1,7 @@
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function GET() {
-  const supabase = await createClient()
+  const supabase = createAdminClient()
   const [provincias, municipios, bairros, tipos] = await Promise.all([
     supabase.from('provincias').select('id, nome').order('nome'),
     supabase.from('municipios').select('id, provincia_id, nome').order('nome'),
