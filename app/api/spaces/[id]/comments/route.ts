@@ -1,7 +1,7 @@
 import { isUuid, normalizeAngolaPhone } from '@/lib/phone'
 import { readJsonBody } from '@/lib/request-body'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { isSameOrigin } from '@/lib/admin-session'
+import { getAdminEmail, isSameOrigin } from '@/lib/admin-session'
 import { checkRateLimit, rateLimitFailure } from '@/lib/rate-limit'
 
 type CommentRequest = {
@@ -14,6 +14,9 @@ export async function POST(
   context: { params: Promise<{ id: string }> },
 ) {
   if (!isSameOrigin(request)) return Response.json({ error: 'Pedido não autorizado.' }, { status: 403 })
+  if (await getAdminEmail()) {
+    return Response.json({ error: 'O administrador não pode publicar comentários.' }, { status: 403 })
+  }
   const { id } = await context.params
   if (!isUuid(id)) return Response.json({ error: 'Anúncio inválido.' }, { status: 400 })
 

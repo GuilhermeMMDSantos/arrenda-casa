@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getAdminEmail } from '@/lib/admin-session'
 import { formatCompartmentSummary, summarizeCompartments } from '@/lib/compartments'
 import { createClient } from '@/lib/supabase/server'
 import { isUuid } from '@/lib/phone'
@@ -124,6 +125,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
   }
 
   if (!space) notFound()
+  const isAdmin = Boolean(await getAdminEmail())
 
   const location = [
     space.bairros?.nome,
@@ -250,7 +252,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
           ) : (
             <p className="no-comments">Ainda não há comentários neste anúncio.</p>
           )}
-          <CommentForm spaceId={space.id} />
+          {!isAdmin && <CommentForm spaceId={space.id} />}
         </section>
       </main>
       <footer className="site-footer">
