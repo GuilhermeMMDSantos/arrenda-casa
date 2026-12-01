@@ -41,8 +41,11 @@ export default function CommentForm({ spaceId }: { spaceId: string }) {
 
   return (
     <form className="comment-form" onSubmit={submit}>
-      <h3>Deixe um comentário</h3>
-      <p>Indique o seu telefone angolano. O comentário será revisto antes de ficar público.</p>
+      <h3>Partilhe o que sabe sobre a casa ou o bairro</h3>
+      <p>
+        Conte experiências ou informações úteis, boas ou más. Cada número só pode comentar este anúncio uma vez.
+        O comentário será revisto antes de ficar público.
+      </p>
       <label>
         Telefone
         <input
@@ -64,7 +67,7 @@ export default function CommentForm({ spaceId }: { spaceId: string }) {
           rows={4}
           value={body}
           onChange={(event) => setBody(event.target.value)}
-          placeholder="Escreva a sua pergunta ou comentário..."
+          placeholder="Partilhe uma informação ou experiência sobre a casa ou o bairro..."
         />
       </label>
       {error && <p className="form-error" role="alert">{error}</p>}

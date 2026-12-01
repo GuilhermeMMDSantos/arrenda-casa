@@ -51,6 +51,11 @@ export async function POST(
     .single()
 
   if (error) {
+    if (error.code === '23505') {
+      return Response.json({
+        error: 'Este número já enviou um comentário para este anúncio.',
+      }, { status: 409 })
+    }
     console.error('Não foi possível criar o comentário:', error)
     return Response.json({ error: 'Não foi possível enviar o comentário.' }, { status: 500 })
   }
