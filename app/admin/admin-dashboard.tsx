@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { formatCompartmentSummary, summarizeCompartments } from '@/lib/compartments'
 import LocationManager from './location-manager'
 
 type AdminSpace = {
@@ -274,7 +275,9 @@ export default function AdminDashboard({ email }: { email: string }) {
                 </p>
                 <p className="admin-space-price">{formatPrice(space.preco_arrendamento)}</p>
                 <p>{space.rua || 'Rua não indicada'}</p>
-                <p>{space.compartimentos.map((room) => room.tipos_compartimento?.nome).filter(Boolean).join(' · ') || 'Sem compartimentos'}</p>
+                <p>
+                  {summarizeCompartments(space.compartimentos).map(formatCompartmentSummary).join(' · ') || 'Sem compartimentos'}
+                </p>
                 {space.approved && <a href={`/espacos/${space.id}`} target="_blank" rel="noreferrer">Ver publicação ↗</a>}
               </div>
               <div className="admin-space-actions">

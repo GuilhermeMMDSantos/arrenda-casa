@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { formatCompartmentSummary, summarizeCompartments } from '@/lib/compartments'
 import { createClient } from '@/lib/supabase/server'
 import SearchFormClient from './search-form'
 
@@ -38,38 +39,6 @@ function formatPhone(phone: string) {
 
 function formatPrice(price: number) {
   return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
-}
-
-const pluralRoomNames: Record<string, string> = {
-  Sala: 'Salas',
-  Quarto: 'Quartos',
-  Cozinha: 'Cozinhas',
-  'Casa de banho': 'Casas de banho',
-  'Sala de jantar': 'Salas de jantar',
-  Varanda: 'Varandas',
-  Escritório: 'Escritórios',
-  Garagem: 'Garagens',
-  Quintal: 'Quintais',
-  Lavandaria: 'Lavandarias',
-  Despensa: 'Despensas',
-}
-
-function summarizeRooms(compartments: SpaceRecord['compartimentos']) {
-  const counts = new Map<string, number>()
-  for (const compartment of compartments) {
-    const name = compartment.tipos_compartimento?.nome ?? 'Compartimento'
-    counts.set(name, (counts.get(name) ?? 0) + 1)
-  }
-  return Array.from(counts, ([name, count]) => ({ name, count }))
-}
-
-function formatRoomSummary({ name, count }: { name: string; count: number }) {
-  const normalizedName = name.toLocaleLowerCase('pt')
-  if (count === 1) return `1 ${normalizedName}`
-  const pluralName = pluralRoomNames[name]
-  return pluralName
-    ? `${count} ${pluralName.toLocaleLowerCase('pt')}`
-    : `${count} × ${normalizedName}`
 }
 
 function locationOf(space: SpaceRecord) {
@@ -128,7 +97,7 @@ function HouseMark() {
 
 function SpaceCard({ space }: { space: SpaceRecord }) {
   const cover = space.compartimentos[0]
-  const rooms = summarizeRooms(space.compartimentos)
+  const rooms = summarizeCompartments(space.compartimentos)
 
   return (
     <article className="space-card">
@@ -166,7 +135,7 @@ function SpaceCard({ space }: { space: SpaceRecord }) {
         <p className="space-street">{space.rua || 'Rua não indicada'}</p>
         <div className="room-tags" aria-label="Compartimentos">
           {rooms.map((room) => (
-            <span key={room.name}>{formatRoomSummary(room)}</span>
+            <span key={room.name}>{formatCompartmentSummary(room)}</span>
           ))}
           {rooms.length === 0 && <span>Detalhes por confirmar</span>}
         </div>
