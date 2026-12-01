@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { formatCompartmentSummary, summarizeCompartments } from '@/lib/compartments'
 import { createClient } from '@/lib/supabase/server'
 import { isUuid } from '@/lib/phone'
 import CommentForm from './comment-form'
@@ -198,9 +199,9 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
             <h3>Compartimentos</h3>
             {space.compartimentos.length > 0 ? (
               <ul className="detail-room-list">
-                {space.compartimentos.map((room) => (
-                  <li key={room.id}>
-                    <span>{room.tipos_compartimento?.nome ?? 'Compartimento'}</span>
+                {summarizeCompartments(space.compartimentos).map((room) => (
+                  <li key={room.name}>
+                    <span>{formatCompartmentSummary(room)}</span>
                   </li>
                 ))}
               </ul>
