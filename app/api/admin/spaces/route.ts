@@ -19,9 +19,10 @@ export async function GET() {
 
   const spaces = (data ?? []).map((space) => ({
     ...space,
-    photoUrl: space.compartimentos[0]
-      ? supabase.storage.from('spaces').getPublicUrl(space.compartimentos[0].foto_path).data.publicUrl
-      : null,
+    compartimentos: space.compartimentos.map((room) => ({
+      ...room,
+      photoUrl: supabase.storage.from('spaces').getPublicUrl(room.foto_path).data.publicUrl,
+    })),
   }))
   return Response.json({ spaces })
 }

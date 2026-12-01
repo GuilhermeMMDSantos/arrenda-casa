@@ -1682,16 +1682,30 @@ p {
   background: #fff;
 }
 
-.admin-space-card > img,
+.admin-space-photos,
 .admin-photo-placeholder {
   width: 150px;
-  height: 110px;
   border-radius: 4px;
-  object-fit: cover;
   background: #e9eddf;
 }
 
+.admin-space-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.admin-space-photos img {
+  width: 100%;
+  height: 58px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
 .admin-photo-placeholder {
+  height: 110px;
   display: grid;
   place-items: center;
   color: #758174;
@@ -2160,9 +2174,12 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .admin-space-card > img,
+  .admin-space-photos,
   .admin-photo-placeholder {
     width: 125px;
+  }
+
+  .admin-photo-placeholder {
     height: 100px;
   }
 
@@ -2270,9 +2287,21 @@ p {
     gap: 11px;
   }
 
-  .admin-space-card > img,
+  .admin-space-photos,
   .admin-photo-placeholder {
     width: 85px;
+  }
+
+  .admin-space-photos {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  }
+
+  .admin-space-photos img {
+    height: 65px;
+  }
+
+  .admin-photo-placeholder {
     height: 85px;
   }
 

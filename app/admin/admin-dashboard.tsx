@@ -12,12 +12,16 @@ type AdminSpace = {
   rua: string | null
   created_at: string
   approved: boolean
-  photoUrl: string | null
   bairros: {
     nome: string
     municipios: { nome: string; provincias: { nome: string } | null } | null
   } | null
-  compartimentos: { id: string; foto_path: string; tipos_compartimento: { nome: string } | null }[]
+  compartimentos: {
+    id: string
+    foto_path: string
+    photoUrl: string
+    tipos_compartimento: { nome: string } | null
+  }[]
 }
 
 type AdminComment = {
@@ -247,8 +251,19 @@ export default function AdminDashboard({ email }: { email: string }) {
         <div className="admin-space-list">
           {spaces.map((space) => (
             <article className="admin-space-card" key={space.id}>
-              {space.photoUrl ? (
-                <Image src={space.photoUrl} alt="" width={180} height={130} unoptimized />
+              {space.compartimentos.length > 0 ? (
+                <div className="admin-space-photos">
+                  {space.compartimentos.map((room) => (
+                    <Image
+                      key={room.id}
+                      src={room.photoUrl}
+                      alt={room.tipos_compartimento?.nome ?? 'Compartimento'}
+                      width={180}
+                      height={130}
+                      unoptimized
+                    />
+                  ))}
+                </div>
               ) : (
                 <div className="admin-photo-placeholder">Sem fotografia</div>
               )}
