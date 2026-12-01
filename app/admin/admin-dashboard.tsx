@@ -330,7 +330,11 @@ export default function AdminDashboard({ email }: { email: string }) {
                   <p className="admin-comment-meta">
                     {formatPhone(comment.numero_de_tel)} ·{' '}
                     <time dateTime={comment.created_at}>
-                      {new Intl.DateTimeFormat('pt-AO', { dateStyle: 'medium' }).format(new Date(comment.created_at))}
+                      {new Intl.DateTimeFormat('pt-AO', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                        timeZone: 'Africa/Luanda',
+                      }).format(new Date(comment.created_at))}
                     </time>
                   </p>
                   <p className="admin-comment-body">{comment.body}</p>

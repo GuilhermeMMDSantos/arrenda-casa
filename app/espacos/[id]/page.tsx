@@ -237,7 +237,11 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
                     <p className="comment-author">{formatPhone(comment.numero_de_tel)}</p>
                     <p className="comment-body">{comment.body}</p>
                     <time dateTime={comment.created_at}>
-                      {new Intl.DateTimeFormat('pt-AO', { dateStyle: 'medium' }).format(new Date(comment.created_at))}
+                      {new Intl.DateTimeFormat('pt-AO', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                        timeZone: 'Africa/Luanda',
+                      }).format(new Date(comment.created_at))}
                     </time>
                   </div>
                 </li>
