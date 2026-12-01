@@ -33,6 +33,11 @@ export async function PATCH(
     .maybeSingle()
 
   if (error) {
+    if (error.code === 'P0001') {
+      return Response.json({
+        error: 'Este anúncio já atingiu o limite de 10 comentários publicados.',
+      }, { status: 409 })
+    }
     console.error('Não foi possível actualizar a aprovação do comentário:', error)
     return Response.json({ error: 'Não foi possível actualizar o comentário.' }, { status: 500 })
   }

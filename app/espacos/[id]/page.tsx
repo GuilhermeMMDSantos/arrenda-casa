@@ -252,7 +252,10 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
           ) : (
             <p className="no-comments">Ainda não há comentários neste anúncio.</p>
           )}
-          {!isAdmin && <CommentForm spaceId={space.id} />}
+          {!isAdmin && comments.length < 10 && <CommentForm spaceId={space.id} />}
+          {!isAdmin && comments.length >= 10 && (
+            <p className="no-comments">Este anúncio já atingiu o limite de 10 comentários publicados.</p>
+          )}
         </section>
       </main>
       <footer className="site-footer">

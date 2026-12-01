@@ -37,7 +37,7 @@ export async function POST(
   if (rateFailure) return rateFailure
   const { data: space, error: spaceError } = await supabase
     .from('spaces')
-    .select('id')
+    .select('id, approved_comments_count')
     .eq('id', id)
     .eq('approved', true)
     .maybeSingle()
@@ -46,6 +46,11 @@ export async function POST(
     return Response.json({ error: 'Não foi possível publicar o comentário.' }, { status: 500 })
   }
   if (!space) return Response.json({ error: 'Este anúncio já não existe.' }, { status: 404 })
+  if (space.approved_comments_count >= 10) {
+    return Response.json({
+      error: 'Este anúncio já atingiu o limite de 10 comentários publicados.',
+    }, { status: 409 })
+  }
 
   const { data: createdComment, error } = await supabase
     .from('comments')
