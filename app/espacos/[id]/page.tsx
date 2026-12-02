@@ -179,7 +179,9 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
                   src={supabase.storage.from('spaces').getPublicUrl(room.foto_path).data.publicUrl}
                   alt={`${room.tipos_compartimento?.nome ?? 'Compartimento'} da casa em ${location}`}
                   fill
-                  sizes={index === 0 ? '(max-width: 700px) 100vw, 65vw' : '(max-width: 700px) 50vw, 30vw'}
+                  sizes={index === 0
+                    ? '(max-width: 640px) calc(100vw - 38px), (max-width: 700px) 100vw, 65vw'
+                    : '(max-width: 640px) calc(100vw - 38px), (max-width: 700px) 100vw, 30vw'}
                   unoptimized
                 />
                 <figcaption>{room.tipos_compartimento?.nome ?? 'Compartimento'}</figcaption>
@@ -220,7 +222,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
               target="_blank"
               rel="noreferrer"
             >
-              Contactar pelo WhatsApp <span aria-hidden="true">↗</span>
+              Contactar pelo WhatsApp
             </a>
             <a className="detail-phone" href={`tel:${space.numero_de_tel}`}>
               {formatPhone(space.numero_de_tel)}

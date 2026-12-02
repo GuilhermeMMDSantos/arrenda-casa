@@ -287,7 +287,11 @@ export default function ListingForm() {
                   accept="image/jpeg,image/png,image/webp"
                   onChange={(event) => updateRoom(room.id, { file: event.target.files?.[0] ?? null })}
                 />
-                <span className="form-hint">{room.file ? `${room.file.name} (${(room.file.size / 1024 / 1024).toFixed(1)} MB)` : 'Selecciona uma fotografia'}</span>
+                {room.file && (
+                  <span className="form-hint">
+                    {room.file.name} ({(room.file.size / 1024 / 1024).toFixed(1)} MB)
+                  </span>
+                )}
               </label>
               {rooms.length > 1 && (
                 <button
@@ -316,7 +320,6 @@ export default function ListingForm() {
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="publish-submit" type="submit" disabled={pending || loading || !listingOptionsReady}>
         {pending ? 'A enviar e publicar…' : 'Publicar casa'}
-        {!pending && <span aria-hidden="true">→</span>}
       </button>
       <p className="publish-terms">Ao publicar, confirmas que tens autorização para anunciar esta casa e contactar interessados.</p>
     </form>

@@ -28,7 +28,7 @@ export default function AnnouncePage() {
       <main className="publish-main">
         <div className="publish-heading">
           <p className="eyebrow"><span /> Anuncie gratuitamente</p>
-          <h1>A sua casa pode ser<br /><em>o próximo lar de alguém.</em></h1>
+          <h1>A sua casa pode ser<br />o próximo lar de alguém.</h1>
           <p>Indique a localização, os compartimentos e uma fotografia por compartimento. O contacto é feito directamente pelo seu telefone.</p>
         </div>
         <ListingForm />
