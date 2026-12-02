@@ -12,7 +12,7 @@ import CommentForm from './comment-form'
 const defaultDescription = 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa de renda.'
 
 function formatPrice(price: number) {
-  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
+  return `${new Intl.NumberFormat('pt-AO', { maximumFractionDigits: 0 }).format(price)} Kz`
 }
 
 export async function generateMetadata({

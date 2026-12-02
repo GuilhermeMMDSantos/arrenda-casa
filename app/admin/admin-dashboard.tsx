@@ -64,7 +64,7 @@ function formatPhone(phone: string) {
 }
 
 function formatPrice(price: number) {
-  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz / mês`
+  return `${new Intl.NumberFormat('pt-AO', { maximumFractionDigits: 0 }).format(price)} Kz / mês`
 }
 
 export default function AdminDashboard({ email }: { email: string }) {

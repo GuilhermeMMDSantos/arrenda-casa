@@ -11,7 +11,7 @@ const extensionContentTypes: Record<string, string> = {
   webp: 'image/webp',
 }
 const maximumImageBytes = 8 * 1024 * 1024
-const monthlyPricePattern = /^(?:0|[1-9]\d{0,9})(?:\.\d{1,2})?$/
+const monthlyPricePattern = /^(?:0|[1-9]\d{0,9})$/
 
 type PublishRequest = {
   draftId?: unknown
@@ -60,6 +60,7 @@ export async function POST(request: Request) {
     typeof monthlyPrice !== 'string' ||
     !monthlyPricePattern.test(monthlyPrice) ||
     !Number.isFinite(monthlyPriceNumber) ||
+    !Number.isSafeInteger(monthlyPriceNumber) ||
     monthlyPriceNumber <= 0 ||
     !Number.isInteger(neighborhoodId) ||
     neighborhoodId < 1
