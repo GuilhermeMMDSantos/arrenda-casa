@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 
@@ -18,6 +18,39 @@ type Lookups = {
 type SignedFile = { id: string; path: string; token: string }
 
 const maximumImageBytes = 8 * 1024 * 1024
+const localizedPricePattern = /^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/
+const normalizedPricePattern = /^(?:0|[1-9]\d{0,9})$/
+
+function normalizeMonthlyPrice(value: string) {
+  const trimmed = value.trim()
+  if (!localizedPricePattern.test(trimmed)) return null
+
+  const normalized = trimmed.replace(/[ \u00a0\u202f]/g, '')
+  const amount = Number(normalized)
+  if (
+    !normalizedPricePattern.test(normalized) ||
+    !Number.isSafeInteger(amount) ||
+    amount < 1 ||
+    amount > 9999999999
+  ) {
+    return null
+  }
+  return normalized
+}
+
+function formatMonthlyPrice(digits: string) {
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+}
+
+function positionAfterDigits(value: string, digitCount: number) {
+  let position = 0
+  let digitsSeen = 0
+  while (position < value.length && digitsSeen < digitCount) {
+    if (/\d/.test(value[position])) digitsSeen += 1
+    position += 1
+  }
+  return position
+}
 
 export default function ListingForm() {
   const [lookups, setLookups] = useState<Lookups | null>(null)
@@ -26,6 +59,7 @@ export default function ListingForm() {
   const [neighborhoodId, setNeighborhoodId] = useState('')
   const [phone, setPhone] = useState('')
   const [monthlyPrice, setMonthlyPrice] = useState('')
+  const [monthlyPriceError, setMonthlyPriceError] = useState('')
   const [street, setStreet] = useState('')
   const [rooms, setRooms] = useState<RoomDraft[]>([{ id: 'initial-room', typeId: '', file: null }])
   const [error, setError] = useState('')
@@ -83,10 +117,63 @@ export default function ListingForm() {
     setRooms((current) => current.map((room) => room.id === id ? { ...room, ...update } : room))
   }
 
+  function updateMonthlyPrice(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    const cursor = input.selectionStart ?? input.value.length
+    const digitsBeforeCursor = input.value.slice(0, cursor).replace(/[ \u00a0\u202f]/g, '').length
+    const digits = input.value.replace(/[ \u00a0\u202f]/g, '')
+    if (!/^\d*$/.test(digits)) {
+      setMonthlyPriceError('Usa apenas números. A separação dos milhares é feita automaticamente.')
+      return
+    }
+
+    setMonthlyPriceError('')
+    const formatted = formatMonthlyPrice(digits)
+    const position = positionAfterDigits(formatted, digitsBeforeCursor)
+    if (formatted === monthlyPrice) {
+      input.value = formatted
+      requestAnimationFrame(() => input.setSelectionRange(position, position))
+      return
+    }
+    setMonthlyPrice(formatted)
+    requestAnimationFrame(() => input.setSelectionRange(position, position))
+  }
+
+  function handleMonthlyPriceKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    if (event.key !== 'Backspace' && event.key !== 'Delete') return
+
+    const selectionStart = input.selectionStart ?? 0
+    const selectionEnd = input.selectionEnd ?? selectionStart
+    const digitsBeforeSelection = input.value.slice(0, selectionStart).replace(/[ \u00a0\u202f]/g, '').length
+    const selectedDigits = input.value.slice(selectionStart, selectionEnd).replace(/[ \u00a0\u202f]/g, '').length
+    const digits = input.value.replace(/[ \u00a0\u202f]/g, '')
+    const digitIndex = selectedDigits > 0
+      ? digitsBeforeSelection
+      : event.key === 'Backspace'
+        ? digitsBeforeSelection - 1
+        : digitsBeforeSelection
+    const digitsToDelete = selectedDigits > 0 ? selectedDigits : 1
+    if (digitIndex < 0 || digitIndex >= digits.length) return
+
+    event.preventDefault()
+    const updatedDigits = `${digits.slice(0, digitIndex)}${digits.slice(digitIndex + digitsToDelete)}`
+    const formatted = formatMonthlyPrice(updatedDigits)
+    setMonthlyPrice(formatted)
+    setMonthlyPriceError('')
+    const position = positionAfterDigits(formatted, digitIndex)
+    setTimeout(() => input.setSelectionRange(position, position), 0)
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError('')
     if (pending) return
+    const normalizedMonthlyPrice = normalizeMonthlyPrice(monthlyPrice)
+    if (!normalizedMonthlyPrice) {
+      setError('Indica um valor inteiro válido, sem casas decimais.')
+      return
+    }
     if (rooms.some((room) => !room.typeId || !room.file)) {
       setError('Escolhe o tipo de cada compartimento e adiciona uma fotografia.')
       return
@@ -139,7 +226,7 @@ export default function ListingForm() {
         body: JSON.stringify({
           draftId,
           numeroDeTel: phone,
-          precoArrendamento: monthlyPrice,
+          precoArrendamento: normalizedMonthlyPrice,
           bairroId: Number(neighborhoodId),
           rua: street,
           rooms: roomUploads.map(({ room, uploadId }) => ({
@@ -224,8 +311,8 @@ export default function ListingForm() {
             </select>
           </label>
           <label>
-            Rua <span className="form-optional">(opcional)</span>
-            <input maxLength={200} value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Nome da rua ou referência" />
+            Rua
+            <input required maxLength={200} value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Nome da rua ou referência" />
           </label>
         </div>
       </fieldset>
@@ -243,7 +330,7 @@ export default function ListingForm() {
             onChange={(event) => setPhone(event.target.value)}
             placeholder="+244 923 456 789"
           />
-          <span className="form-hint">Obrigatório. Aceitamos números locais de 9 dígitos ou o formato internacional +244.</span>
+          <span className="form-hint">Aceitamos números locais de 9 dígitos ou o formato internacional +244.</span>
         </label>
       </fieldset>
 
@@ -253,22 +340,20 @@ export default function ListingForm() {
           Valor mensal em kwanzas (Kz)
           <input
             required
-            type="number"
-            min="0.01"
-            max="9999999999.99"
-            step="0.01"
+            type="text"
             inputMode="numeric"
             value={monthlyPrice}
-            onChange={(event) => setMonthlyPrice(event.target.value)}
-            placeholder="Ex.: 150000"
+            onChange={updateMonthlyPrice}
+            onKeyDown={handleMonthlyPriceKeyDown}
+            placeholder="Ex.: 150 000"
           />
-          <span className="form-hint">Indica o valor do arrendamento por mês, em Kz.</span>
+          <span className="form-hint">O valor deve ser inteiro. A separação dos milhares é feita automaticamente com espaços.</span>
         </label>
+        {monthlyPriceError && <p className="form-error" role="alert">{monthlyPriceError}</p>}
       </fieldset>
 
       <fieldset disabled={pending || loading || !listingOptionsReady}>
         <legend>Compartimentos e fotografias</legend>
-        <p className="form-hint">Adiciona entre 1 e 8 compartimentos. Cada fotografia é enviada directamente para o Supabase, sem passar pelo servidor da Vercel. JPEG, PNG ou WebP, até 8 MB cada.</p>
         <div className="room-edit-list">
           {rooms.map((room, index) => (
             <div className="room-edit-row" key={room.id}>
@@ -287,7 +372,6 @@ export default function ListingForm() {
                   accept="image/jpeg,image/png,image/webp"
                   onChange={(event) => updateRoom(room.id, { file: event.target.files?.[0] ?? null })}
                 />
-                <span className="form-hint">{room.file ? `${room.file.name} (${(room.file.size / 1024 / 1024).toFixed(1)} MB)` : 'Selecciona uma fotografia'}</span>
               </label>
               {rooms.length > 1 && (
                 <button
@@ -316,7 +400,6 @@ export default function ListingForm() {
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="publish-submit" type="submit" disabled={pending || loading || !listingOptionsReady}>
         {pending ? 'A enviar e publicar…' : 'Publicar casa'}
-        {!pending && <span aria-hidden="true">→</span>}
       </button>
       <p className="publish-terms">Ao publicar, confirmas que tens autorização para anunciar esta casa e contactar interessados.</p>
     </form>

@@ -22,13 +22,13 @@ export default function AnnouncePage() {
             </span>
             <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
-          <Link className="back-link" href="/">← Voltar aos anúncios</Link>
+          <Link className="back-link" href="/">Voltar aos anúncios</Link>
         </div>
       </header>
       <main className="publish-main">
         <div className="publish-heading">
           <p className="eyebrow"><span /> Anuncie gratuitamente</p>
-          <h1>A sua casa pode ser<br /><em>o próximo lar de alguém.</em></h1>
+          <h1>A sua casa pode ser<br />o próximo lar de alguém.</h1>
           <p>Indique a localização, os compartimentos e uma fotografia por compartimento. O contacto é feito directamente pelo seu telefone.</p>
         </div>
         <ListingForm />

@@ -34,7 +34,7 @@ export default function SearchForm({ query }: { query: string }) {
         onChange={(event) => setValue(event.target.value)}
       />
       <button type="submit" disabled={isPending}>
-        {isPending ? 'A pesquisar…' : <>Pesquisar <span aria-hidden="true">→</span></>}
+        {isPending ? 'A pesquisar…' : 'Pesquisar'}
       </button>
     </form>
   )

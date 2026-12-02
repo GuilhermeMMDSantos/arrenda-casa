@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import { connection } from 'next/server'
 import { Suspense } from 'react'
 import { getAdminEmail } from '@/lib/admin-session'
 import AdminDashboard from './admin-dashboard'
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 }
 
 async function AdminContent() {
+  await connection()
   const email = await getAdminEmail()
   if (!email) redirect('/admin/login')
   return <AdminDashboard email={email} />

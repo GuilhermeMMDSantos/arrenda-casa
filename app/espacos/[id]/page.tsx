@@ -12,7 +12,7 @@ import CommentForm from './comment-form'
 const defaultDescription = 'Veja fotografias, compartimentos e contacte directamente quem publicou este anúncio na Kasa de renda.'
 
 function formatPrice(price: number) {
-  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
+  return `${new Intl.NumberFormat('pt-AO', { maximumFractionDigits: 0 }).format(price)} Kz`
 }
 
 export async function generateMetadata({
@@ -119,7 +119,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
         <div className="detail-notice" role="status">
           Não foi possível carregar este anúncio. Tente novamente dentro de momentos.
         </div>
-        <Link className="back-link" href="/">← Voltar aos anúncios</Link>
+        <Link className="back-link" href="/">Voltar aos anúncios</Link>
       </main>
     )
   }
@@ -149,7 +149,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
             </span>
             <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
-          <Link className="back-link" href="/">← Voltar aos anúncios</Link>
+          <Link className="back-link" href="/">Voltar aos anúncios</Link>
         </div>
       </header>
 
@@ -179,7 +179,9 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
                   src={supabase.storage.from('spaces').getPublicUrl(room.foto_path).data.publicUrl}
                   alt={`${room.tipos_compartimento?.nome ?? 'Compartimento'} da casa em ${location}`}
                   fill
-                  sizes={index === 0 ? '(max-width: 700px) 100vw, 65vw' : '(max-width: 700px) 50vw, 30vw'}
+                  sizes={index === 0
+                    ? '(max-width: 640px) calc(100vw - 38px), (max-width: 700px) 100vw, 65vw'
+                    : '(max-width: 640px) calc(100vw - 38px), (max-width: 700px) 100vw, 30vw'}
                   unoptimized
                 />
                 <figcaption>{room.tipos_compartimento?.nome ?? 'Compartimento'}</figcaption>
@@ -220,7 +222,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
               target="_blank"
               rel="noreferrer"
             >
-              Contactar pelo WhatsApp <span aria-hidden="true">↗</span>
+              Contactar pelo WhatsApp
             </a>
             <a className="detail-phone" href={`tel:${space.numero_de_tel}`}>
               {formatPhone(space.numero_de_tel)}

@@ -2,14 +2,14 @@
 
 :root {
   --ink: #20362e;
-  --muted: #78827b;
+  --muted: #66736c;
   --green: #376c51;
   --green-dark: #28553e;
   --green-light: #edf3ee;
-  --orange: #e9a363;
-  --cream: #faf9f5;
-  --line: #e9e9e2;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --orange: #e0565b;
+  --cream: #ffffff;
+  --line: #e6e8e5;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -28,6 +28,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+em {
+  font-style: normal;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -39,10 +43,12 @@ input {
 }
 
 .site-header {
-  height: 78px;
-  background: rgba(250, 249, 245, .96);
-  position: relative;
+  height: 80px;
+  background: rgba(255, 255, 255, .98);
+  position: sticky;
+  top: 0;
   z-index: 2;
+  border-bottom: 1px solid var(--line);
 }
 
 .header-inner,
@@ -70,14 +76,14 @@ input {
 }
 
 .brand-name {
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -.7px;
 }
 
 .brand-subname {
   color: var(--green);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 750;
   letter-spacing: 1.15px;
   text-transform: uppercase;
@@ -110,7 +116,7 @@ input {
   align-items: center;
   gap: 36px;
   color: #536057;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -119,10 +125,10 @@ input {
 }
 
 .header-nav .nav-publish {
-  padding: 12px 17px;
+  padding: 13px 18px;
   color: white;
   background: var(--green);
-  border-radius: 6px;
+  border-radius: 999px;
   transition: background .2s ease;
 }
 
@@ -130,21 +136,16 @@ input {
   background: var(--green-dark);
 }
 
-.nav-publish span {
-  margin-left: 8px;
-  color: #f5bf8b;
-}
-
 .hero {
-  min-height: 490px;
+  min-height: 480px;
   position: relative;
   overflow: hidden;
-  background: #f0f2e9;
+  background: #f7f8f6;
 }
 
 .hero-inner {
   width: min(1160px, calc(100% - 64px));
-  min-height: 490px;
+  min-height: 480px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.02fr .98fr;
@@ -162,7 +163,7 @@ input {
   gap: 9px;
   align-items: center;
   color: var(--green);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .095em;
   text-transform: uppercase;
@@ -186,41 +187,40 @@ p {
 .hero h1 {
   margin: 22px 0 18px;
   color: var(--ink);
-  font-size: clamp(42px, 5vw, 61px);
-  font-weight: 650;
-  letter-spacing: -3.4px;
-  line-height: 1.07;
+  font-size: clamp(46px, 5vw, 64px);
+  font-weight: 760;
+  letter-spacing: -3.2px;
+  line-height: 1.04;
 }
 
 .hero h1 em,
 .how-intro h2 em {
   color: var(--green);
-  font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
 }
 
 .hero-description {
   max-width: 435px;
   margin-bottom: 27px;
-  color: #6b776f;
-  font-size: 14px;
-  line-height: 1.8;
+  color: #5f6c64;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .search-form {
   width: min(530px, 100%);
-  height: 58px;
+  height: 64px;
   display: flex;
   align-items: center;
   padding: 6px;
   background: #fff;
   border: 1px solid #e8e9e3;
-  border-radius: 7px;
-  box-shadow: 0 6px 20px rgb(34 56 44 / 5%);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgb(34 56 44 / 8%);
 }
 
 .search-form > svg {
-  width: 19px;
+  width: 21px;
   margin: 0 11px 0 10px;
   fill: none;
   stroke: #89938b;
@@ -236,7 +236,7 @@ p {
   outline: 0;
   color: var(--ink);
   background: transparent;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .search-form input::placeholder {
@@ -244,15 +244,15 @@ p {
 }
 
 .search-form button {
-  height: 44px;
-  padding: 0 17px;
+  height: 50px;
+  padding: 0 20px;
   flex-shrink: 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: 999px;
   color: #fff;
   background: var(--green);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   transition: background .2s ease;
 }
@@ -261,19 +261,13 @@ p {
   background: var(--green-dark);
 }
 
-.search-form button span {
-  margin-left: 7px;
-  color: #f5bf8b;
-  font-size: 16px;
-}
-
 .hero-note {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 19px;
   color: #68766d;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 550;
 }
 
@@ -509,7 +503,7 @@ p {
 }
 
 .listings {
-  padding-top: 79px;
+  padding-top: 64px;
   padding-bottom: 88px;
 }
 
@@ -526,51 +520,53 @@ p {
 
 .section-heading h2 {
   margin: 0 0 8px;
-  font-size: 32px;
-  font-weight: 620;
-  letter-spacing: -1.4px;
+  font-size: 36px;
+  font-weight: 720;
+  letter-spacing: -1.6px;
 }
 
 .section-subtitle {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .listing-count {
   padding: 8px 12px;
   border: 1px solid #e8e9e1;
-  border-radius: 4px;
+  border-radius: 999px;
   color: #6e7c72;
   background: #fff;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .space-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .space-card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #e9e9e2;
-  border-radius: 7px;
+  border: 0;
+  border-radius: 14px;
   background: #fff;
+  box-shadow: 0 1px 3px rgb(23 33 28 / 9%);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .space-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 13px 30px rgb(37 56 43 / 9%);
+  box-shadow: 0 12px 28px rgb(37 56 43 / 12%);
 }
 
 .space-cover {
-  height: 205px;
+  height: 220px;
   position: relative;
   display: block;
   overflow: hidden;
+  border-radius: 14px 14px 0 0;
   background: #e5e8dc;
 }
 
@@ -588,10 +584,10 @@ p {
   top: 13px;
   left: 13px;
   padding: 6px 9px;
-  border-radius: 3px;
+  border-radius: 999px;
   color: #416249;
   background: #f4f4e9;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -604,9 +600,8 @@ p {
   gap: 10px;
   color: #788a76;
   background: linear-gradient(140deg, #e9eddf 0%, #dce5d8 100%);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 13px;
-  font-style: italic;
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .cover-placeholder svg {
@@ -619,7 +614,7 @@ p {
 }
 
 .space-card-body {
-  padding: 16px 17px 13px;
+  padding: 18px 18px 14px;
 }
 
 .loading-line {
@@ -639,11 +634,11 @@ p {
   gap: 5px;
   margin-bottom: 8px;
   color: #65806c;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .space-location svg {
-  width: 14px;
+  width: 16px;
   flex-shrink: 0;
   fill: none;
   stroke: currentColor;
@@ -653,28 +648,28 @@ p {
 
 .space-card h3 {
   margin-bottom: 4px;
-  font-size: 16px;
-  font-weight: 650;
+  font-size: 18px;
+  font-weight: 700;
   letter-spacing: -.3px;
 }
 
 .space-price {
   margin: 0 0 5px;
   color: var(--green);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
 }
 
 .space-price span {
   color: #78827b;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 450;
 }
 
 .space-street {
   margin-bottom: 13px;
-  color: #8a928b;
-  font-size: 11px;
+  color: #738078;
+  font-size: 13px;
 }
 
 .room-tags {
@@ -685,11 +680,11 @@ p {
 }
 
 .room-tags span {
-  padding: 5px 7px;
-  border-radius: 3px;
+  padding: 6px 9px;
+  border-radius: 999px;
   color: #707c72;
   background: #f3f5f0;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .space-card-footer {
@@ -707,7 +702,7 @@ p {
   align-items: center;
   gap: 6px;
   color: var(--green);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
 }
 
@@ -716,7 +711,7 @@ p {
 }
 
 .phone-link svg {
-  width: 17px;
+  width: 19px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.3;
@@ -725,27 +720,22 @@ p {
 }
 
 .details-link {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 4px;
+  min-width: 48px;
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
   color: var(--green);
   background: #f1f5f0;
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .details-link:hover {
   color: #fff;
   background: var(--green);
-}
-
-.details-link svg {
-  width: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .empty-state {
@@ -854,8 +844,8 @@ p {
 
 .how-intro h2 {
   margin: 17px 0 12px;
-  font-size: 34px;
-  font-weight: 620;
+  font-size: 38px;
+  font-weight: 720;
   letter-spacing: -1.5px;
   line-height: 1.14;
 }
@@ -864,7 +854,7 @@ p {
   max-width: 300px;
   margin: 0;
   color: #748077;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -914,14 +904,14 @@ p {
 
 .how-step h3 {
   margin-bottom: 7px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 650;
 }
 
 .how-step p {
   margin: 0;
   color: #78827b;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -978,7 +968,7 @@ p {
 
 .back-link {
   color: #64736a;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -989,7 +979,7 @@ p {
 .detail-breadcrumb {
   margin-bottom: 25px;
   color: #879188;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .detail-breadcrumb span {
@@ -1006,21 +996,21 @@ p {
 
 .detail-heading h1 {
   margin: 13px 0 9px;
-  font-size: 35px;
-  font-weight: 630;
+  font-size: 40px;
+  font-weight: 720;
   letter-spacing: -1.5px;
 }
 
 .detail-rent-price {
   margin: 0 0 8px;
   color: var(--green);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 700;
 }
 
 .detail-rent-price span {
   color: #78827b;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 450;
 }
 
@@ -1030,7 +1020,7 @@ p {
   gap: 6px;
   margin: 0;
   color: #758179;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .detail-location svg {
@@ -1052,7 +1042,7 @@ p {
   grid-auto-rows: 190px;
   gap: 10px;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: 14px;
 }
 
 .detail-photo {
@@ -1076,10 +1066,10 @@ p {
   right: 9px;
   bottom: 9px;
   padding: 6px 9px;
-  border-radius: 3px;
+  border-radius: 999px;
   color: #34493b;
   background: rgba(255, 255, 255, .91);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .detail-no-photos {
@@ -1103,21 +1093,21 @@ p {
 .contact-card h2,
 .comments-section h2 {
   margin-bottom: 11px;
-  font-size: 20px;
-  font-weight: 650;
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: -.5px;
 }
 
 .detail-information p {
   margin-bottom: 22px;
   color: #758078;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 .detail-information h3 {
   margin-bottom: 12px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .detail-room-list {
@@ -1131,27 +1121,27 @@ p {
 
 .detail-room-list li {
   padding: 8px 11px;
-  border-radius: 4px;
+  border-radius: 999px;
   color: #58705f;
   background: #edf3ee;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .contact-card {
   padding: 21px;
   border: 1px solid #e8e9e1;
-  border-radius: 7px;
+  border-radius: 14px;
   background: #fff;
 }
 
 .contact-card h2 {
-  font-size: 17px;
+  font-size: 20px;
 }
 
 .contact-card p {
   margin-bottom: 16px;
   color: #78827b;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1161,10 +1151,10 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 5px;
+  border-radius: 999px;
   color: #fff;
   background: var(--green);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -1172,17 +1162,12 @@ p {
   background: var(--green-dark);
 }
 
-.contact-button span {
-  margin-left: 7px;
-  color: #f5bf8b;
-}
-
 .detail-phone {
   margin-top: 13px;
   display: block;
   color: var(--green);
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -1296,15 +1281,14 @@ p {
 
 .publish-heading h1 {
   margin: 17px 0 13px;
-  font-size: clamp(36px, 5vw, 48px);
-  font-weight: 640;
+  font-size: clamp(40px, 5vw, 52px);
+  font-weight: 720;
   letter-spacing: -2px;
   line-height: 1.12;
 }
 
 .publish-heading h1 em {
   color: var(--green);
-  font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
 }
 
@@ -1312,14 +1296,14 @@ p {
   max-width: 570px;
   margin: 0;
   color: #748077;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
 .publish-form {
   padding: 30px;
   border: 1px solid #e8e9e1;
-  border-radius: 8px;
+  border-radius: 14px;
   background: #fff;
   box-shadow: 0 12px 35px rgb(34 56 44 / 4%);
 }
@@ -1337,7 +1321,7 @@ p {
   margin-bottom: 17px;
   padding: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 680;
 }
 
@@ -1355,7 +1339,7 @@ p {
   flex-direction: column;
   gap: 7px;
   color: #435449;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -1368,11 +1352,11 @@ p {
   min-height: 43px;
   padding: 10px 11px;
   border: 1px solid #dfe4dc;
-  border-radius: 5px;
+  border-radius: 8px;
   outline: 0;
   color: var(--ink);
   background: #fff;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 400;
 }
 
@@ -1490,11 +1474,6 @@ p {
 .comment-submit:disabled {
   cursor: wait;
   opacity: .7;
-}
-
-.publish-submit span {
-  color: #f5bf8b;
-  font-size: 16px;
 }
 
 .publish-terms {
@@ -1682,6 +1661,11 @@ p {
   background: #fff;
 }
 
+.admin-space-card.is-pending {
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr) auto;
+  align-items: start;
+}
+
 .admin-space-photos,
 .admin-photo-placeholder {
   width: 150px;
@@ -1702,6 +1686,17 @@ p {
   height: 58px;
   border-radius: 4px;
   object-fit: cover;
+}
+
+.admin-space-card.is-pending .admin-space-photos {
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.admin-space-card.is-pending .admin-space-photos img {
+  height: auto;
+  aspect-ratio: 4 / 3;
 }
 
 .admin-photo-placeholder {
@@ -2157,6 +2152,10 @@ p {
     grid-template-columns: 125px 1fr;
   }
 
+  .admin-space-card.is-pending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .admin-comment-card {
     grid-template-columns: 1fr;
   }
@@ -2179,12 +2178,28 @@ p {
     width: 125px;
   }
 
+  .admin-space-card.is-pending .admin-space-photos,
+  .admin-space-card.is-pending .admin-photo-placeholder {
+    width: 100%;
+  }
+
+  .admin-space-card.is-pending .admin-photo-placeholder {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
   .admin-photo-placeholder {
     height: 100px;
   }
 
   .admin-delete {
     grid-column: auto;
+  }
+
+  .admin-space-card.is-pending .admin-space-actions {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .admin-space-actions {
@@ -2217,13 +2232,14 @@ p {
   }
 
   .detail-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 140px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: clamp(220px, 72vw, 360px);
+    gap: 12px;
   }
 
   .detail-photo-main {
-    grid-column: span 2;
-    grid-row: span 2;
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .detail-columns {
@@ -2232,7 +2248,7 @@ p {
   }
 
   .contact-card {
-    order: -1;
+    order: 1;
   }
 
   .publish-main,
@@ -2287,6 +2303,10 @@ p {
     gap: 11px;
   }
 
+  .admin-space-card.is-pending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .admin-space-photos,
   .admin-photo-placeholder {
     width: 85px;
@@ -2297,8 +2317,18 @@ p {
     grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
   }
 
+  .admin-space-card.is-pending .admin-space-photos {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+
   .admin-space-photos img {
     height: 65px;
+  }
+
+  .admin-space-card.is-pending .admin-photo-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .admin-photo-placeholder {
@@ -2311,6 +2341,10 @@ p {
 
   .admin-delete {
     grid-column: auto;
+  }
+
+  .admin-space-card.is-pending .admin-space-actions {
+    grid-column: 1;
   }
 
   .admin-auth-card {
@@ -2331,7 +2365,7 @@ p {
 
   .header-nav {
     gap: 14px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .header-nav a:first-child {
@@ -2343,12 +2377,16 @@ p {
   }
 
   .hero-inner {
-    min-height: auto;
+    min-height: 0;
     grid-template-columns: 1fr;
   }
 
+  .hero {
+    min-height: 0;
+  }
+
   .hero-copy {
-    padding: 54px 0 20px;
+    padding: 38px 0 40px;
   }
 
   .hero h1 {
@@ -2359,7 +2397,8 @@ p {
 
   .hero-description {
     max-width: 440px;
-    font-size: 13px;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
   .search-form {
@@ -2367,34 +2406,21 @@ p {
   }
 
   .search-form input {
-    font-size: 11px;
+    font-size: 14px;
+  }
+
+  .search-form input::placeholder {
+    color: #647168;
   }
 
   .search-form button {
     height: 40px;
     padding: 0 12px;
-    font-size: 11px;
-  }
-
-  .search-form button span {
-    display: none;
+    font-size: 14px;
   }
 
   .hero-art {
-    width: 100%;
-    height: 290px;
-    transform: scale(.77);
-    transform-origin: bottom center;
-    margin-top: -6px;
-  }
-
-  .art-house {
-    bottom: 25px;
-  }
-
-  .art-caption {
-    right: -7%;
-    bottom: 48px;
+    display: none;
   }
 
   .listings {
@@ -2414,7 +2440,8 @@ p {
 
   .section-subtitle {
     max-width: 255px;
-    font-size: 11px;
+    color: #536057;
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -2422,7 +2449,8 @@ p {
     margin-top: 22px;
     padding: 7px 8px;
     white-space: nowrap;
-    font-size: 10px;
+    color: #536057;
+    font-size: 12px;
   }
 
   .space-grid {
@@ -2443,6 +2471,11 @@ p {
     font-size: 31px;
   }
 
+  .how-intro > p:last-child {
+    color: #536057;
+    font-size: 16px;
+  }
+
   .how-steps {
     gap: 14px;
   }
@@ -2453,11 +2486,17 @@ p {
   }
 
   .how-step h3 {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .how-step p {
-    font-size: 9px;
+    color: #536057;
+    font-size: 13px;
+  }
+
+  .step-number {
+    color: #65756a;
+    font-size: 13px;
   }
 
   .site-footer {
@@ -2474,6 +2513,176 @@ p {
   .footer-inner > p {
     order: 3;
     width: 100%;
+  }
+
+  .footer-inner > p,
+  .footer-copy {
+    color: #536057;
+    font-size: 13px;
+  }
+
+  .listing-count,
+  .space-location,
+  .space-price span,
+  .space-street,
+  .room-tags span,
+  .phone-link,
+  .empty-state p,
+  .clear-search,
+  .notice-box p {
+    font-size: 14px;
+  }
+
+  .space-location,
+  .space-street,
+  .room-tags span,
+  .space-price span,
+  .empty-state p,
+  .notice-box p {
+    color: #536057;
+  }
+
+  .space-price span {
+    font-weight: 500;
+  }
+
+  .detail-breadcrumb,
+  .detail-location,
+  .detail-information p,
+  .contact-card p,
+  .detail-phone,
+  .detail-room-list li,
+  .detail-photo figcaption,
+  .detail-no-photos,
+  .no-comments,
+  .comment-author,
+  .comment-body,
+  .comment-form > p {
+    font-size: 14px;
+  }
+
+  .detail-breadcrumb,
+  .detail-location,
+  .detail-information p,
+  .contact-card p,
+  .no-comments,
+  .comment-body,
+  .comment-form > p {
+    color: #536057;
+  }
+
+  .detail-heading h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .detail-rent-price {
+    font-size: 22px;
+  }
+
+  .detail-rent-price span {
+    color: #536057;
+    font-size: 14px;
+  }
+
+  .comments-section h2 span {
+    color: #46564b;
+    font-size: 13px;
+  }
+
+  .comments-list time {
+    color: #536057;
+    font-size: 12px;
+  }
+
+  .publish-heading > p:last-child {
+    color: #536057;
+    font-size: 16px;
+  }
+
+  .form-optional,
+  .form-hint,
+  .publish-terms,
+  .publish-confirmation p,
+  .publish-confirmation a,
+  .form-error,
+  .comment-notice {
+    color: #536057;
+    font-size: 14px;
+  }
+
+  .room-edit-row input[type="file"] {
+    color: #46564b;
+    font-size: 13px;
+  }
+
+  .room-edit-row input[type="file"]::file-selector-button,
+  .add-room,
+  .remove-room,
+  .publish-submit,
+  .comment-submit {
+    font-size: 14px;
+  }
+
+  .publish-form input:not([type="file"]),
+  .publish-form select,
+  .comment-form input,
+  .comment-form textarea,
+  .admin-login-form input {
+    font-size: 16px;
+  }
+
+  .admin-page-heading > div > p:last-child,
+  .admin-space-info p,
+  .admin-space-info .admin-space-price,
+  .admin-space-info a,
+  .admin-comment-meta,
+  .admin-comment-body,
+  .admin-comments-heading p,
+  .admin-empty,
+  .admin-notice,
+  .location-manager > div > p,
+  .location-counts,
+  .location-form label,
+  .location-management-filters label,
+  .location-edit-form label,
+  .location-item-name,
+  .location-item-name small,
+  .location-actions button,
+  .location-edit-warning,
+  .location-empty {
+    color: #536057;
+    font-size: 14px;
+  }
+
+  .admin-logout,
+  .admin-delete,
+  .admin-approval,
+  .location-form input,
+  .location-form select,
+  .location-management-filters select,
+  .location-edit-form input,
+  .location-edit-form select {
+    font-size: 14px;
+  }
+
+  .admin-space-info h2 {
+    font-size: 15px;
+  }
+
+  .admin-space-info .admin-space-status,
+  .admin-comments-heading > span,
+  .admin-comment-content .admin-space-status {
+    font-size: 13px;
+  }
+
+  .location-management h3,
+  .location-lists h4 {
+    font-size: 14px;
+  }
+
+  .location-item-name small {
+    color: #657168;
   }
 }
 

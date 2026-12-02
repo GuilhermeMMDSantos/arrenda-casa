@@ -64,7 +64,7 @@ function formatPhone(phone: string) {
 }
 
 function formatPrice(price: number) {
-  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz / mês`
+  return `${new Intl.NumberFormat('pt-AO', { maximumFractionDigits: 0 }).format(price)} Kz / mês`
 }
 
 export default function AdminDashboard({ email }: { email: string }) {
@@ -251,7 +251,7 @@ export default function AdminDashboard({ email }: { email: string }) {
       ) : (
         <div className="admin-space-list">
           {spaces.map((space) => (
-            <article className="admin-space-card" key={space.id}>
+            <article className={`admin-space-card${space.approved ? '' : ' is-pending'}`} key={space.id}>
               {space.compartimentos.length > 0 ? (
                 <div className="admin-space-photos">
                   {space.compartimentos.map((room) => (

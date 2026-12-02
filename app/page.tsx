@@ -38,7 +38,7 @@ function formatPhone(phone: string) {
 }
 
 function formatPrice(price: number) {
-  return `${new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)} Kz`
+  return `${new Intl.NumberFormat('pt-AO', { maximumFractionDigits: 0 }).format(price)} Kz`
 }
 
 function locationOf(space: SpaceRecord) {
@@ -153,10 +153,8 @@ function SpaceCard({ space }: { space: SpaceRecord }) {
             </svg>
             {formatPhone(space.numero_de_tel)}
           </a>
-          <Link className="details-link" href={`/espacos/${space.id}`} aria-label="Ver detalhes da casa">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M4 10h12M10 4l6 6-6 6" />
-            </svg>
+          <Link className="details-link" href={`/espacos/${space.id}`}>
+            Ver
           </Link>
         </div>
       </div>
@@ -236,7 +234,7 @@ export default function Home({ searchParams }: PageProps) {
           <nav className="header-nav" aria-label="Navegação principal">
             <a href="#anuncios">Encontrar casa</a>
             <a href="#como-funciona">Como funciona</a>
-            <Link className="nav-publish" href="/anunciar">Anunciar casa <span aria-hidden="true">↗</span></Link>
+            <Link className="nav-publish" href="/anunciar">Anunciar casa</Link>
           </nav>
         </div>
       </header>
@@ -246,7 +244,7 @@ export default function Home({ searchParams }: PageProps) {
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow"><span /> O seu próximo lar começa aqui</p>
-              <h1>Encontre um lugar<br />para <em>chamar de seu.</em></h1>
+              <h1>Encontre um lugar<br />para chamar de seu.</h1>
               <p className="hero-description">
                 Encontre casa de renda em Angola. Explore anúncios por bairro,
                 município ou compartimento e fale directamente com quem anuncia.
@@ -290,7 +288,7 @@ export default function Home({ searchParams }: PageProps) {
           <div className="how-inner">
             <div className="how-intro">
               <p className="eyebrow"><span /> Simples e directo</p>
-              <h2>A casa certa.<br /><em>Sem complicações.</em></h2>
+              <h2>A casa certa.<br />Sem complicações.</h2>
               <p>Uma forma mais próxima de encontrar e anunciar casas em Angola.</p>
             </div>
             <div className="how-steps">
