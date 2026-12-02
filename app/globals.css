@@ -1661,6 +1661,11 @@ p {
   background: #fff;
 }
 
+.admin-space-card.is-pending {
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr) auto;
+  align-items: start;
+}
+
 .admin-space-photos,
 .admin-photo-placeholder {
   width: 150px;
@@ -1681,6 +1686,17 @@ p {
   height: 58px;
   border-radius: 4px;
   object-fit: cover;
+}
+
+.admin-space-card.is-pending .admin-space-photos {
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.admin-space-card.is-pending .admin-space-photos img {
+  height: auto;
+  aspect-ratio: 4 / 3;
 }
 
 .admin-photo-placeholder {
@@ -2136,6 +2152,10 @@ p {
     grid-template-columns: 125px 1fr;
   }
 
+  .admin-space-card.is-pending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .admin-comment-card {
     grid-template-columns: 1fr;
   }
@@ -2158,12 +2178,28 @@ p {
     width: 125px;
   }
 
+  .admin-space-card.is-pending .admin-space-photos,
+  .admin-space-card.is-pending .admin-photo-placeholder {
+    width: 100%;
+  }
+
+  .admin-space-card.is-pending .admin-photo-placeholder {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
   .admin-photo-placeholder {
     height: 100px;
   }
 
   .admin-delete {
     grid-column: auto;
+  }
+
+  .admin-space-card.is-pending .admin-space-actions {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .admin-space-actions {
@@ -2267,6 +2303,10 @@ p {
     gap: 11px;
   }
 
+  .admin-space-card.is-pending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .admin-space-photos,
   .admin-photo-placeholder {
     width: 85px;
@@ -2277,8 +2317,18 @@ p {
     grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
   }
 
+  .admin-space-card.is-pending .admin-space-photos {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+
   .admin-space-photos img {
     height: 65px;
+  }
+
+  .admin-space-card.is-pending .admin-photo-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .admin-photo-placeholder {
@@ -2291,6 +2341,10 @@ p {
 
   .admin-delete {
     grid-column: auto;
+  }
+
+  .admin-space-card.is-pending .admin-space-actions {
+    grid-column: 1;
   }
 
   .admin-auth-card {

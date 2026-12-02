@@ -251,7 +251,7 @@ export default function AdminDashboard({ email }: { email: string }) {
       ) : (
         <div className="admin-space-list">
           {spaces.map((space) => (
-            <article className="admin-space-card" key={space.id}>
+            <article className={`admin-space-card${space.approved ? '' : ' is-pending'}`} key={space.id}>
               {space.compartimentos.length > 0 ? (
                 <div className="admin-space-photos">
                   {space.compartimentos.map((room) => (
