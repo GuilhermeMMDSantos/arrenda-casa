@@ -22,7 +22,7 @@ export default function AnnouncePage() {
             </span>
             <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
-          <Link className="back-link" href="/">← Voltar aos anúncios</Link>
+          <Link className="back-link" href="/">Voltar aos anúncios</Link>
         </div>
       </header>
       <main className="publish-main">

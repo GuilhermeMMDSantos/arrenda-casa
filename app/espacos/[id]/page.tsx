@@ -119,7 +119,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
         <div className="detail-notice" role="status">
           Não foi possível carregar este anúncio. Tente novamente dentro de momentos.
         </div>
-        <Link className="back-link" href="/">← Voltar aos anúncios</Link>
+        <Link className="back-link" href="/">Voltar aos anúncios</Link>
       </main>
     )
   }
@@ -149,7 +149,7 @@ async function SpaceDetails({ params }: { params: Promise<{ id: string }> }) {
             </span>
             <span className="brand-wordmark"><span className="brand-name">Kasa</span><span className="brand-subname">de renda</span></span>
           </Link>
-          <Link className="back-link" href="/">← Voltar aos anúncios</Link>
+          <Link className="back-link" href="/">Voltar aos anúncios</Link>
         </div>
       </header>
 

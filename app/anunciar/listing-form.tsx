@@ -268,7 +268,6 @@ export default function ListingForm() {
 
       <fieldset disabled={pending || loading || !listingOptionsReady}>
         <legend>Compartimentos e fotografias</legend>
-        <p className="form-hint">Adiciona entre 1 e 8 compartimentos. Cada fotografia é enviada directamente para o Supabase, sem passar pelo servidor da Vercel. JPEG, PNG ou WebP, até 8 MB cada.</p>
         <div className="room-edit-list">
           {rooms.map((room, index) => (
             <div className="room-edit-row" key={room.id}>
