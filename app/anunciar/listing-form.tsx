@@ -224,8 +224,8 @@ export default function ListingForm() {
             </select>
           </label>
           <label>
-            Rua <span className="form-optional">(opcional)</span>
-            <input maxLength={200} value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Nome da rua ou referência" />
+            Rua
+            <input required maxLength={200} value={street} onChange={(event) => setStreet(event.target.value)} placeholder="Nome da rua ou referência" />
           </label>
         </div>
       </fieldset>
@@ -243,7 +243,7 @@ export default function ListingForm() {
             onChange={(event) => setPhone(event.target.value)}
             placeholder="+244 923 456 789"
           />
-          <span className="form-hint">Obrigatório. Aceitamos números locais de 9 dígitos ou o formato internacional +244.</span>
+          <span className="form-hint">Aceitamos números locais de 9 dígitos ou o formato internacional +244.</span>
         </label>
       </fieldset>
 

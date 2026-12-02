@@ -66,6 +66,9 @@ export async function POST(request: Request) {
   ) {
     return Response.json({ error: 'Indica um telefone angolano, um preço mensal em Kz e um bairro válidos.' }, { status: 400 })
   }
+  if (!street) {
+    return Response.json({ error: 'Indica a rua do anúncio.' }, { status: 400 })
+  }
   if (street.length > 200) {
     return Response.json({ error: 'A rua não pode exceder 200 caracteres.' }, { status: 400 })
   }
