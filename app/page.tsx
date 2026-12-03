@@ -293,19 +293,16 @@ export default function Home({ searchParams }: PageProps) {
             </div>
             <div className="how-steps">
               <article className="how-step">
-                <span className="step-number">01</span>
                 <div className="step-icon step-search" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg></div>
                 <h3>Explore</h3>
                 <p>Pesquise casas por bairro, município ou compartimento.</p>
               </article>
               <article className="how-step">
-                <span className="step-number">02</span>
                 <div className="step-icon step-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4 20l1.2-4.6A7.5 7.5 0 1 1 20 11.5Z" /></svg></div>
                 <h3>Converse</h3>
                 <p>Contacte directamente a pessoa que publicou o anúncio.</p>
               </article>
               <article className="how-step">
-                <span className="step-number">03</span>
                 <div className="step-icon step-home" aria-hidden="true"><HouseMark /></div>
                 <h3>Sinta-se em casa</h3>
                 <p>Encontre o espaço ideal para começar uma nova história.</p>
