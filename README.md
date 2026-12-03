@@ -15,6 +15,7 @@ Configurar no `.env.local`:
 ```text
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_SITE_URL=
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 ADMIN_EMAIL=
@@ -26,6 +27,10 @@ CRON_SECRET=
 nunca os prefixar com `NEXT_PUBLIC_`, enviar ao browser ou guardar no controlo
 de versões. Gera o segredo de sessão com `openssl rand -base64 32`. Configura as
 mesmas variáveis privadas no ambiente de produção da Vercel.
+Define `NEXT_PUBLIC_SITE_URL` com o URL canónico do site em produção (por
+exemplo, `https://www.exemplo.ao`) para gerar URLs absolutas correctas no
+sitemap. Na Vercel, se não estiver definido, é usado o domínio de produção do
+projecto; localmente, o sitemap usa `http://localhost:3000`.
 Gera `CRON_SECRET` com `openssl rand -hex 32` e configura-o no ambiente
 Production da Vercel; o valor protege a rota de limpeza automática.
 
