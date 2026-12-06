@@ -233,7 +233,6 @@ export default function Home({ searchParams }: PageProps) {
           </Link>
           <nav className="header-nav" aria-label="Navegação principal">
             <a href="#anuncios">Encontrar casa</a>
-            <a href="#como-funciona">Como funciona</a>
             <Link className="nav-publish" href="/anunciar">Anunciar casa</Link>
           </nav>
         </div>
@@ -252,10 +251,7 @@ export default function Home({ searchParams }: PageProps) {
               <Suspense fallback={<div className="search-form" aria-hidden="true" />}>
                 <SearchForm searchParams={searchParams} />
               </Suspense>
-              <div className="hero-note">
-                <span className="note-icon" aria-hidden="true">✓</span>
-                Contacto directo. Sem intermediários.
-              </div>
+              
             </div>
             <div className="hero-art" aria-hidden="true">
               <div className="art-sun" />
@@ -284,30 +280,19 @@ export default function Home({ searchParams }: PageProps) {
           <Listings searchParams={searchParams} />
         </Suspense>
 
-        <section className="how-section" id="como-funciona">
-          <div className="how-inner">
-            <div className="how-intro">
-              <p className="eyebrow"><span /> Simples e directo</p>
-              <h2>A casa certa.<br />Sem complicações.</h2>
-              <p>Uma forma mais próxima de encontrar e anunciar casas em Angola.</p>
+        <section className="feedback-cta" aria-labelledby="feedback-cta-title">
+          <div className="feedback-cta-inner">
+            <div className="feedback-cta-copy">
+              <p className="eyebrow"><span /> A sua opinião conta</p>
+              <h2 id="feedback-cta-title">Ajude-nos a melhorar a plataforma</h2>
+              <p>
+                Tem uma reclamação ou sugestão? Envie a sua mensagem directamente
+                ao administrador.
+              </p>
             </div>
-            <div className="how-steps">
-              <article className="how-step">
-                <div className="step-icon step-search" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg></div>
-                <h3>Explore</h3>
-                <p>Pesquise casas por bairro, município ou compartimento.</p>
-              </article>
-              <article className="how-step">
-                <div className="step-icon step-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4 20l1.2-4.6A7.5 7.5 0 1 1 20 11.5Z" /></svg></div>
-                <h3>Converse</h3>
-                <p>Contacte directamente a pessoa que publicou o anúncio.</p>
-              </article>
-              <article className="how-step">
-                <div className="step-icon step-home" aria-hidden="true"><HouseMark /></div>
-                <h3>Sinta-se em casa</h3>
-                <p>Encontre o espaço ideal para começar uma nova história.</p>
-              </article>
-            </div>
+            <Link className="feedback-cta-link" href="/sugestoes">
+              Enviar mensagem
+            </Link>
           </div>
         </section>
       </main>

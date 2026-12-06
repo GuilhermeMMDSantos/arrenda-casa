@@ -40,6 +40,14 @@ type AdminComment = {
   } | null
 }
 
+type AdminFeedback = {
+  id: string
+  category: 'reclamacao' | 'sugestao'
+  body: string
+  contact_phone: string
+  created_at: string
+}
+
 function locationOf(space: AdminSpace) {
   return [
     space.bairros?.nome,
@@ -71,13 +79,16 @@ export default function AdminDashboard({ email }: { email: string }) {
   const router = useRouter()
   const [spaces, setSpaces] = useState<AdminSpace[]>([])
   const [comments, setComments] = useState<AdminComment[]>([])
+  const [feedback, setFeedback] = useState<AdminFeedback[]>([])
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(true)
   const [commentsLoading, setCommentsLoading] = useState(true)
+  const [feedbackLoading, setFeedbackLoading] = useState(true)
   const [deletingId, setDeletingId] = useState('')
   const [updatingId, setUpdatingId] = useState('')
   const [commentActionId, setCommentActionId] = useState('')
+  const [feedbackActionId, setFeedbackActionId] = useState('')
 
   useEffect(() => {
     let active = true
@@ -116,6 +127,29 @@ export default function AdminDashboard({ email }: { email: string }) {
         if (active) setError(cause instanceof Error ? cause.message : 'Não foi possível carregar os comentários.')
       })
       .finally(() => { if (active) setCommentsLoading(false) })
+    return () => { active = false }
+  }, [router])
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/admin/feedback')
+      .then(async (response) => {
+        const result = await response.json() as { feedback?: AdminFeedback[]; error?: string }
+        if (response.status === 401) {
+          router.replace('/admin/login')
+          return
+        }
+        if (!response.ok || !result.feedback) {
+          throw new Error(result.error ?? 'Não foi possível carregar as reclamações e sugestões.')
+        }
+        if (active) setFeedback(result.feedback)
+      })
+      .catch((cause: unknown) => {
+        if (active) {
+          setError(cause instanceof Error ? cause.message : 'Não foi possível carregar as mensagens.')
+        }
+      })
+      .finally(() => { if (active) setFeedbackLoading(false) })
     return () => { active = false }
   }, [router])
 
@@ -209,6 +243,27 @@ export default function AdminDashboard({ email }: { email: string }) {
       setError(cause instanceof Error ? cause.message : 'Não foi possível apagar o comentário.')
     } finally {
       setCommentActionId('')
+    }
+  }
+
+  async function resolveFeedback(item: AdminFeedback) {
+    if (!window.confirm('Marcar esta mensagem como tratada irá eliminá-la definitivamente da base de dados. Continuar?')) return
+    setError('')
+    setNotice('')
+    setFeedbackActionId(item.id)
+
+    try {
+      const response = await fetch(`/api/admin/feedback/${item.id}`, { method: 'DELETE' })
+      const result = await response.json() as { deleted?: boolean; error?: string }
+      if (!response.ok || !result.deleted) {
+        throw new Error(result.error ?? 'Não foi possível eliminar a mensagem.')
+      }
+      setFeedback((current) => current.filter((entry) => entry.id !== item.id))
+      setNotice('Mensagem tratada e eliminada da base de dados.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível eliminar a mensagem.')
+    } finally {
+      setFeedbackActionId('')
     }
   }
 
@@ -359,6 +414,51 @@ export default function AdminDashboard({ email }: { email: string }) {
                     onClick={() => removeComment(comment)}
                   >
                     {commentActionId === comment.id ? 'A guardar…' : 'Apagar comentário'}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+      <section className="admin-comments-section">
+        <div className="admin-comments-heading">
+          <div>
+            <h2>Reclamações e sugestões</h2>
+            <p>Marcar uma mensagem como tratada elimina-a definitivamente da base de dados.</p>
+          </div>
+          <span>{feedback.length} por tratar</span>
+        </div>
+        {feedbackLoading ? (
+          <p className="admin-empty">A carregar mensagens…</p>
+        ) : feedback.length === 0 ? (
+          <p className="admin-empty">Ainda não existem reclamações ou sugestões.</p>
+        ) : (
+          <div className="admin-comment-list">
+            {feedback.map((item) => (
+              <article className="admin-comment-card" key={item.id}>
+                <div className="admin-comment-content">
+                  <h3>{item.category === 'reclamacao' ? 'Reclamação' : 'Sugestão'}</h3>
+                  <p className="admin-comment-meta">
+                    {formatPhone(item.contact_phone)} ·{' '}
+                    <time dateTime={item.created_at}>
+                      {new Intl.DateTimeFormat('pt-AO', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                        timeZone: 'Africa/Luanda',
+                      }).format(new Date(item.created_at))}
+                    </time>
+                  </p>
+                  <p className="admin-comment-body">{item.body}</p>
+                </div>
+                <div className="admin-comment-actions">
+                  <button
+                    className="admin-approval"
+                    type="button"
+                    disabled={feedbackActionId === item.id}
+                    onClick={() => resolveFeedback(item)}
+                  >
+                    {feedbackActionId === item.id ? 'A eliminar…' : 'Marcar como tratada'}
                   </button>
                 </div>
               </article>
