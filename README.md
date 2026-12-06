@@ -43,9 +43,12 @@ Production da Vercel; o valor protege a rota de limpeza automática.
   ficheiros pela Vercel.
 - A página de cada casa apresenta as fotografias e aceita comentários com telefone
   angolano; os comentários só ficam públicos depois da aprovação do administrador.
+- A página inicial permite enviar reclamações ou sugestões privadas; apenas o
+  administrador autenticado pode consultá-las em `/admin`.
 - `/admin/login` autentica a conta admin e `/admin` permite apagar anúncios e
   respectivos ficheiros do Storage, aprovar ou retirar anúncios do público,
-  moderar comentários, além de criar, editar e apagar municípios e bairros.
+  moderar comentários e tratar reclamações/sugestões, além de criar, editar e
+  apagar municípios e bairros.
 - Os anúncios enviados ficam pendentes e só aparecem ao público depois da
   aprovação do administrador.
 - Os comentários novos ficam pendentes; comentários existentes também ficam
@@ -58,16 +61,15 @@ Production da Vercel; o valor protege a rota de limpeza automática.
 
 ## Preparar Supabase e a conta admin
 
-1. Numa base Supabase nova, executa uma vez os três ficheiros em
+1. Numa base Supabase nova, executa uma vez todos os ficheiros em
    `supabase/migrations/` no SQL Editor, pela ordem do nome. A migração inicial
    cria o schema completo, incluindo o estado de aprovação e as policies RLS.
    É uma baseline para uma base sem estas tabelas, não uma migração de
    actualização: não a executes sobre o schema que já criaste manualmente.
-   A outra migração limita as fotografias e configura o rate limit.
-   A última adiciona a aprovação dos comentários e actualiza a policy de leitura.
-   Numa base existente que já tenha a tabela `comments` e a coluna
-   `spaces.approved`, executa apenas essa última migration; não voltes a executar
-   a baseline.
+   As migrations seguintes aplicam actualizações incrementais do schema.
+   Numa base existente, aplica apenas as migrations ainda pendentes, pela ordem
+   do nome. A migration `20261206171500_platform_feedback.sql` cria a tabela
+   privada usada para reclamações e sugestões.
    Não executes o antigo script de schema que começa por `LIMPEZA TOTAL`.
 2. Executa `supabase/seeds/locations-and-room-types.sql` para carregar as
    províncias, municípios e tipos de compartimento iniciais; o seed pode ser repetido.
@@ -98,7 +100,9 @@ as execuções diárias seguintes continuam a limpeza.
 Os anúncios novos ficam invisíveis ao público até o administrador os aprovar em
 `/admin`. O mesmo painel permite retirar anúncios já publicados do público.
 Os comentários também ficam invisíveis até à aprovação. No painel, o admin pode
-aprovar, retirar do público ou apagar cada comentário.
+aprovar, retirar do público ou apagar cada comentário. As reclamações e sugestões
+não são públicas; o administrador pode consultá-las e marcá-las como tratadas,
+o que as elimina definitivamente da base de dados.
 
 ## Verificações
 
