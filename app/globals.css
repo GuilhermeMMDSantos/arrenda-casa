@@ -790,10 +790,7 @@ p {
   font-weight: 650;
 }
 
-.clear-search span {
-  margin-left: 5px;
-  color: var(--orange);
-}
+
 
 .notice-box {
   display: flex;
