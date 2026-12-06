@@ -215,7 +215,7 @@ async function Listings({ searchParams }: PageProps) {
               ? 'Experimente pesquisar por outro bairro, município ou compartimento.'
               : 'Estamos a preparar a plataforma para receber anúncios de casas em Angola.'}
           </p>
-          {query && <Link href="/#anuncios" className="clear-search">Ver todos os anúncios <span>→</span></Link>}
+          {query && <Link href="/#anuncios" className="clear-search">Ver todos os anúncios</Link>}
         </div>
       )}
     </section>
