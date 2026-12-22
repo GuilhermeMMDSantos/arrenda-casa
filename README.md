@@ -1,7 +1,7 @@
 # Kasa de renda
 
 Plataforma de arrendamento de casas em Angola. A aplicação usa Next.js 16 e
-Supabase; a interface pública está em português (Angola).
+Supabase;
 
 ## Desenvolvimento local
 
